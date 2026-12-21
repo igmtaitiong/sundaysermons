@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light" data-lang="both" data-size="md">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第一個聖誕節所宣告的信息｜最初のクリスマスが告げること</title>
+<style>
+  :root {
+    --bg: #FCFBF7;
+    --surface: #FFFFFF;
+    --toolbar-bg: rgba(252, 251, 247, 0.94);
+    --text-tw: #16211D;
+    --text-jp: #35423D;
+    --muted: #55615C;
+    --border: #E3E0D6;
+    --scripture-bg: #FDF6E3;
+    --scripture-border: #DFC684;
+    --gold: #C4963B;
+    --gold-light: #ECCB7A;
+    --evergreen: #18332A;
+    --cranberry: #9E2A2B;
+    --slogan-bg: #FFF9F8;
+    --tw-size: 19px;
+    --jp-size: 15.5px;
+    --line-h: 1.66;
+    --sec-title-size: 20px;
+  }
+
+  html[data-theme="dark"] {
+    --bg: #111916;
+    --surface: #1A2622;
+    --toolbar-bg: rgba(17, 25, 22, 0.94);
+    --text-tw: #F4F1E8;
+    --text-jp: #C7D1CC;
+    --muted: #98A6A0;
+    --border: #2B3B35;
+    --scripture-bg: #262216;
+    --scripture-border: #6E5827;
+    --slogan-bg: #2B1A1B;
+  }
+
+  html[data-size="sm"] { --tw-size: 16px; --jp-size: 13.5px; --sec-title-size: 18px; }
+  html[data-size="md"] { --tw-size: 19px; --jp-size: 15.5px; --sec-title-size: 20px; }
+  html[data-size="lg"] { --tw-size: 23px; --jp-size: 18.5px; --sec-title-size: 23px; }
+  html[data-size="xl"] { --tw-size: 27px; --jp-size: 21.5px; --sec-title-size: 26px; }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text-tw);
+    font-family: 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei',
+                 'Noto Sans CJK JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', system-ui, sans-serif;
+    letter-spacing: 0.03em;
+    -webkit-font-smoothing: antialiased;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  /* Sticky Mobile Toolbar */
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--toolbar-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .toolbar-inner {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .tool-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .nav-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffffff;
+    background: var(--sec-c);
+    transition: transform 0.15s ease, opacity 0.15s ease;
+  }
+  html[data-theme="dark"] .nav-pill {
+    background: var(--sec-dc);
+    color: #111916;
+  }
+  .nav-pill:active { transform: scale(0.92); }
+
+  .ctrl-btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-tw);
+    border-radius: 6px;
+    padding: 5px 8px;
+    font-size: 12px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    line-height: 1.1;
+  }
+  .ctrl-btn.active {
+    background: var(--evergreen);
+    color: #FFFDF8;
+    border-color: var(--evergreen);
+  }
+  html[data-theme="dark"] .ctrl-btn.active {
+    background: var(--gold-light);
+    color: #111916;
+    border-color: var(--gold-light);
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 3px;
+    background: transparent;
+  }
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--gold), var(--cranberry));
+    transition: width 0.08s linear;
+  }
+
+  /* Main Container */
+  .container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 0 14px 48px 14px;
+  }
+
+  /* Hero Banner */
+  .hero {
+    background: var(--evergreen);
+    color: #FFFDF8;
+    margin: 0 -14px 20px -14px;
+    padding: 34px 20px 28px 20px;
+    border-top: 5px solid var(--gold);
+    border-bottom: 5px solid var(--cranberry);
+  }
+  .hero-kicker {
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--gold-light);
+    margin-bottom: 10px;
+  }
+  .hero h1 {
+    margin: 0 0 10px 0;
+    font-size: 28px;
+    line-height: 1.32;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #FFFDF8;
+  }
+  .hero-divider {
+    width: 56px;
+    height: 3px;
+    background: var(--cranberry);
+    margin: 0 0 10px 0;
+  }
+  .hero-jp {
+    font-size: 17px;
+    font-weight: 700;
+    color: #E3EBE7;
+    margin-bottom: 14px;
+  }
+  .hero-passage {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--gold-light);
+    line-height: 1.55;
+  }
+
+  /* Sections */
+  .sermon-section {
+    scroll-margin-top: 62px;
+    margin-bottom: 28px;
+  }
+  .sec-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+    border-bottom: 2.5px solid var(--sec-c);
+  }
+  html[data-theme="dark"] .sec-header {
+    border-bottom-color: var(--sec-dc);
+  }
+  .sec-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--sec-c);
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  html[data-theme="dark"] .sec-badge {
+    background: var(--sec-dc);
+    color: #111916;
+  }
+  .sec-tw {
+    margin: 0;
+    font-size: var(--sec-title-size);
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--sec-c);
+  }
+  html[data-theme="dark"] .sec-tw {
+    color: var(--sec-dc);
+  }
+  .sec-jp {
+    font-size: calc(var(--sec-title-size) * 0.72);
+    color: var(--muted);
+    margin-top: 3px;
+    line-height: 1.35;
+  }
+
+  /* Cards */
+  .cards-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-inline-start: 5px solid var(--sec-c);
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+  }
+  html[data-theme="dark"] .card {
+    border-inline-start-color: var(--sec-dc);
+  }
+  .card.scripture {
+    background: var(--scripture-bg);
+    border: 1px solid var(--scripture-border);
+    border-inline-start: 5px solid var(--gold);
+  }
+  .scripture-tag {
+    display: inline-block;
+    background: var(--gold);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+  }
+  .tw {
+    margin: 0 0 8px 0;
+    font-size: var(--tw-size);
+    font-weight: 700;
+    line-height: var(--line-h);
+    color: var(--text-tw);
+  }
+  .jp {
+    margin: 0;
+    font-size: var(--jp-size);
+    font-weight: 400;
+    line-height: var(--line-h);
+    color: var(--text-jp);
+  }
+
+  /* Language Filter */
+  html[data-lang="tw"] .jp { display: none; }
+  html[data-lang="tw"] .tw { margin-bottom: 0; }
+  html[data-lang="jp"] .tw { display: none; }
+
+  /* Core Message at the VERY END */
+  .slogan-box {
+    margin-top: 24px;
+    border: 1.5px solid var(--cranberry);
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--slogan-bg);
+  }
+  .slogan-header {
+    background: var(--cranberry);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 7px 16px;
+  }
+  .slogan-body {
+    padding: 14px 16px;
+  }
+  .slogan-tw {
+    margin: 0 0 8px 0;
+    font-size: var(--tw-size);
+    font-weight: 700;
+    line-height: var(--line-h);
+    color: var(--text-tw);
+  }
+  .slogan-jp {
+    margin: 0;
+    font-size: var(--jp-size);
+    line-height: var(--line-h);
+    color: var(--text-jp);
+  }
+
+  /* Back to Top */
+  .back-top {
+    display: block;
+    text-align: center;
+    margin: 28px auto 0 auto;
+    width: fit-content;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body id="top">
+
+<header class="toolbar" aria-label="閱讀設定">
+  <div class="toolbar-inner">
+    <nav class="tool-group" aria-label="章節">
+      <a class="nav-pill" href="#sec-1" style="--sec-c:#18332A;--sec-dc:#4F8A73;">1</a><a class="nav-pill" href="#sec-2" style="--sec-c:#9E2A2B;--sec-dc:#E07A7B;">2</a><a class="nav-pill" href="#sec-3" style="--sec-c:#B57B1B;--sec-dc:#ECCB7A;">3</a><a class="nav-pill" href="#sec-4" style="--sec-c:#1F535C;--sec-dc:#6EB5C0;">4</a>
+    </nav>
+    <div class="tool-group" role="group" aria-label="語言">
+      <button class="ctrl-btn active" data-set-lang="both">雙語</button>
+      <button class="ctrl-btn" data-set-lang="tw">國語</button>
+      <button class="ctrl-btn" data-set-lang="jp">日語</button>
+    </div>
+    <div class="tool-group" role="group" aria-label="文字大小">
+      <button class="ctrl-btn" data-set-size="sm">小</button>
+      <button class="ctrl-btn active" data-set-size="md">中</button>
+      <button class="ctrl-btn" data-set-size="lg">大</button>
+      <button class="ctrl-btn" data-set-size="xl">特大</button>
+    </div>
+    <button class="ctrl-btn" id="themeBtn" aria-label="深淺色切換">🌙</button>
+  </div>
+  <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+</header>
+
+<main class="container">
+  <div class="hero">
+    <div class="hero-kicker">手機閱讀版｜國語・やさしい日本語</div>
+    <h1>第一個聖誕節所宣告的信息</h1>
+    <div class="hero-divider"></div>
+    <div class="hero-jp">最初のクリスマスが告げること</div>
+    <div class="hero-passage">路加福音 2:8-9<br>ルカによる福音書 2章8-9節</div>
+  </div>
+
+  
+    <section class="sermon-section" id="sec-1" style="--sec-c:#18332A;--sec-dc:#4F8A73;">
+      <div class="sec-header">
+        <span class="sec-badge">1</span>
+        <div class="sec-titles">
+          <h2 class="sec-tw">聖誕節真正的意義</h2>
+          <div class="sec-jp">クリスマスのほんとうの意味</div>
+        </div>
+      </div>
+      <div class="cards-list">
+        
+            <article class="card" style="--sec-c:#18332A;--sec-dc:#4F8A73;">
+              <p class="tw">今天是聖誕禮拜。</p>
+              <p class="jp">今日はクリスマス礼拝です。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#18332A;--sec-dc:#4F8A73;">
+              <p class="tw">「聖誕節」這個詞（Christmas），其實是由「基督」和「禮拜」這兩個字合起來的。</p>
+              <p class="jp">「クリスマス」という言葉は、「キリストの礼拝」という2つの言葉からできています。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#18332A;--sec-dc:#4F8A73;">
+              <p class="tw">英文的 Christ 加上 Mass，就變成了 Christmas。</p>
+              <p class="jp">英語の Christ（キリスト）と Mass（礼拝）が合わさって、Christmas になりました。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#18332A;--sec-dc:#4F8A73;">
+              <p class="tw">就算不是基督徒，很多人也會慶祝聖誕節呢。</p>
+              <p class="jp">クリスマスは、クリスチャンではない人もお祝いしますね。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#18332A;--sec-dc:#4F8A73;">
+              <p class="tw">走到街上，到處都看得到漂亮的裝飾跟霓虹燈。</p>
+              <p class="jp">街に出ると、きれいな飾りやネオンがあちこちにあります。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#18332A;--sec-dc:#4F8A73;">
+              <p class="tw">整座城市都被很棒的氣氛包圍著。</p>
+              <p class="jp">街全体が、すてきな雰囲気に包まれます。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#18332A;--sec-dc:#4F8A73;">
+              <p class="tw">不過，我們慶祝聖誕節，其實不只是因為這些漂亮的裝飾。</p>
+              <p class="jp">でも、私たちがクリスマスをお祝いする理由は、飾りつけだけではありません。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#18332A;--sec-dc:#4F8A73;">
+              <p class="tw">而是為了慶祝耶穌的降生，記得這是一場「敬拜基督的禮拜」。</p>
+              <p class="jp">イエスさまがお生まれになったことのお祝い、つまり「キリストの礼拝」であることを忘れないでいたいですね。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#18332A;--sec-dc:#4F8A73;">
+              <p class="tw">今天，我們要透過聖經的話語，一起再來看看聖誕節最核心的意義是什麼。</p>
+              <p class="jp">今日、私たちは聖書のことばから、クリスマスの中心にある大切なものを知ることができます。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#18332A;--sec-dc:#4F8A73;">
+              <p class="tw">今天我們要打開新約聖經裡的「路加福音」。</p>
+              <p class="jp">今日は、新約聖書の「ルカによる福音書」を開きます。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#18332A;--sec-dc:#4F8A73;">
+              <p class="tw">福音書，就是專門記錄耶穌生平的書。</p>
+              <p class="jp">福音書は、イエスさまについて書かれた本です。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#18332A;--sec-dc:#4F8A73;">
+              <p class="tw">新約聖經裡總共有四本福音書：馬太、馬可、路加、約翰。</p>
+              <p class="jp">新約聖書には、マタイ・マルコ・ルカ・ヨハネの4冊の福音書があります。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#18332A;--sec-dc:#4F8A73;">
+              <p class="tw">這四本當中，有寫到耶穌降生過程的，只有馬太福音跟路加福音這兩本。</p>
+              <p class="jp">その中で、イエスさまが生まれたときのことを書いているのは、マタイとルカの2冊です。</p>
+            </article>
+            
+      </div>
+    </section>
+    
+    <section class="sermon-section" id="sec-2" style="--sec-c:#9E2A2B;--sec-dc:#E07A7B;">
+      <div class="sec-header">
+        <span class="sec-badge">2</span>
+        <div class="sec-titles">
+          <h2 class="sec-tw">最先得到消息的牧羊人</h2>
+          <div class="sec-jp">最初に知らせを受けた羊飼いたち</div>
+        </div>
+      </div>
+      <div class="cards-list">
+        
+            <article class="card" style="--sec-c:#9E2A2B;--sec-dc:#E07A7B;">
+              <p class="tw">今天我們要讀路加福音第2章，看天使怎麼向牧羊人宣告耶穌降生的消息。</p>
+              <p class="jp">今日はルカによる福音書2章から、天使が羊飼いたちにイエスさまの誕生を知らせた場面を読みます。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#9E2A2B;--sec-dc:#E07A7B;">
+              <p class="tw">這正是耶穌出生的那一天發生的事。</p>
+              <p class="jp">これは、イエスさまが生まれた日に起こった出来事です。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#9E2A2B;--sec-dc:#E07A7B;">
+              <p class="tw">也就是說，這是世界上第一個聖誕節所發生的故事。</p>
+              <p class="jp">つまり、世界で最初のクリスマスに起こったことと言えます。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#9E2A2B;--sec-dc:#E07A7B;">
+              <p class="tw">我們一起來讀路加福音 2章8節到9節。</p>
+              <p class="jp">ルカによる福音書2章8節から9節を読みます。</p>
+            </article>
+            
+            <article class="card scripture">
+              <div class="scripture-tag">聖經經文 / 聖書</div>
+              <p class="tw">「在伯利恆之野地裡有牧羊的人，夜間按著更次看守羊群。有主的使者站在他們旁邊，主的榮光四面照著他們；牧羊的人就甚懼怕。」（路加福音 2:8-9）</p>
+              <p class="jp">「さて、その地方で、羊飼いたちが野宿をしながら、羊の群れの夜番をしていた。すると、主の使いが彼らのところに来て、主の栄光が周りを照らしたので、彼らは非常に恐れた。」（ルカ 2:8-9）</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#9E2A2B;--sec-dc:#E07A7B;">
+              <p class="tw">牧羊人那天晚上，在野外看守著羊群。</p>
+              <p class="jp">羊飼いたちは、夜、外で羊を見守っていました。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#9E2A2B;--sec-dc:#E07A7B;">
+              <p class="tw">就在那個時候，天使出現了，把耶穌出生的好消息告訴他們。</p>
+              <p class="jp">そこに天使が現れて、イエスさまの誕生を知らせたのです。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#9E2A2B;--sec-dc:#E07A7B;">
+              <p class="tw">可是，為什麼天使最先找上的是牧羊人呢？</p>
+              <p class="jp">でも、なぜ天使は一番最初に、羊飼いたちに知らせたのでしょうか？</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#9E2A2B;--sec-dc:#E07A7B;">
+              <p class="tw">要明白這一點，我們得先看看當時的社會是怎麼看待牧羊人的。</p>
+              <p class="jp">それを知るために、当時の社会で羊飼いがどう見られていたかを考えてみましょう。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#9E2A2B;--sec-dc:#E07A7B;">
+              <p class="tw">其實在這個世界上，有些工作大家都搶著做，但也有些工作大家能避就避。</p>
+              <p class="jp">世の中には、みんながなりたい仕事と、できれば避けたい仕事があります。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#9E2A2B;--sec-dc:#E07A7B;">
+              <p class="tw">我上網查了一下日本跟台灣小學生「未來想做的工作」，覺得挺有趣的。</p>
+              <p class="jp">日本と台湾の小学生が「なりたい仕事」を調べてみると、おもしろいことがわかります。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#9E2A2B;--sec-dc:#E07A7B;">
+              <p class="tw">台灣的調查很有意思，連「最不想做的工作」都有排行榜呢。</p>
+              <p class="jp">台湾のアンケートでは、「なりたくない仕事」までランキングにしています。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#9E2A2B;--sec-dc:#E07A7B;">
+              <p class="tw">原因很寫實，像是沒樂趣、薪水低、危險、時間被綁死、工作太辛苦等等。</p>
+              <p class="jp">理由は、楽しくない、給料が低い、危険、時間が縛られる、仕事がつらい、などです。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#9E2A2B;--sec-dc:#E07A7B;">
+              <p class="tw">當時的牧羊人，剛好就是這樣的工作。</p>
+              <p class="jp">当時の羊飼いも、まさにそんな仕事でした。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#9E2A2B;--sec-dc:#E07A7B;">
+              <p class="tw">沒人想做，可是又不能沒有人做。</p>
+              <p class="jp">だれもやりたくないけれど、だれかがやらなければならない仕事でした。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#9E2A2B;--sec-dc:#E07A7B;">
+              <p class="tw">因為在那個時候的地區，大家習慣把羊這些動物帶到聖殿裡獻祭。</p>
+              <p class="jp">当時、その地域では、羊などの動物を神殿でささげる習慣がありました。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#9E2A2B;--sec-dc:#E07A7B;">
+              <p class="tw">所以，社會上一直都很需要有人去養羊。</p>
+              <p class="jp">だから、羊を育てる人はいつも必要だったのです。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#9E2A2B;--sec-dc:#E07A7B;">
+              <p class="tw">但就算這樣，當時的人還是覺得每天接觸動物的工作很「不潔淨」。</p>
+              <p class="jp">それなのに、動物にさわる仕事をする人は「汚い」とされていました。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#9E2A2B;--sec-dc:#E07A7B;">
+              <p class="tw">聽說他們甚至不能參加社區裡的宗教禮儀呢。</p>
+              <p class="jp">そのため、共同体の宗教行事に参加できなかったと言われています。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#9E2A2B;--sec-dc:#E07A7B;">
+              <p class="tw">用現在的話來說，就是做這份工作的人，連教會禮拜都不能進來。</p>
+              <p class="jp">今でいえば、こういう仕事をしている人は、教会の礼拝に入れないということです。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#9E2A2B;--sec-dc:#E07A7B;">
+              <p class="tw">因為大家覺得他們會把那個地方弄髒。</p>
+              <p class="jp">場所が汚れると考えられていたからです。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#9E2A2B;--sec-dc:#E07A7B;">
+              <p class="tw">聽起來真的很過分，但那就是當時社會的觀念。</p>
+              <p class="jp">ひどい話ですが、それが当時の社会の常識でした。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#9E2A2B;--sec-dc:#E07A7B;">
+              <p class="tw">又要上大夜班，朋友又少，連大家聚會的地方都去不了，真的很辛苦。</p>
+              <p class="jp">夜の仕事があるし、友だちも少ないし、みんなの集まりにも行けないし、とても大変な仕事でした。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#9E2A2B;--sec-dc:#E07A7B;">
+              <p class="tw">可是聖經卻告訴我們，第一個聖誕節的好消息，偏偏是最先傳給這些牧羊人的。</p>
+              <p class="jp">でも聖書は、そんな羊飼いたちに一番最初にクリスマスの知らせが届いた、と書いています。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#9E2A2B;--sec-dc:#E07A7B;">
+              <p class="tw">我覺得這真的是一件非常重要的事。</p>
+              <p class="jp">これは、とても大切なことです。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#9E2A2B;--sec-dc:#E07A7B;">
+              <p class="tw">在社會角落裡被人看輕、被當成小人物的人，反而是最先聽到聖誕消息的人。</p>
+              <p class="jp">社会のすみっこで小さく見られていた人たちに、最初の知らせが届けられたのです。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#9E2A2B;--sec-dc:#E07A7B;">
+              <p class="tw">而且，「主的榮光」就這樣四面照亮了這些牧羊人。</p>
+              <p class="jp">しかも、羊飼いたちの周りを「主の栄光」が照らしました。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#9E2A2B;--sec-dc:#E07A7B;">
+              <p class="tw">那種從來沒有見過的耀眼與榮耀，照亮了他們周圍的一切。</p>
+              <p class="jp">いままで経験したことのないようなまぶしさ、神々しさがあたりを照らしました。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#9E2A2B;--sec-dc:#E07A7B;">
+              <p class="tw">牧羊人平時就是在養要獻給聖殿的羊。</p>
+              <p class="jp">羊飼いたちは、神殿でささげる羊を飼っていました。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#9E2A2B;--sec-dc:#E07A7B;">
+              <p class="tw">但因為工作被視為不潔淨，他們平常根本連聖殿都進不去。</p>
+              <p class="jp">でも、仕事で「汚れ」を負うとされていたので、神殿には入れなかったでしょう。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#9E2A2B;--sec-dc:#E07A7B;">
+              <p class="tw">大家原本一定都覺得，在聖殿裡服事的祭司，才是離上帝最近的人。</p>
+              <p class="jp">みんな、神殿で働く祭司が神さまに一番近いと思っていたはずです。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#9E2A2B;--sec-dc:#E07A7B;">
+              <p class="tw">但第一個聖誕節，主的榮光所照亮的，不是祭司，而是大家以為離上帝最遠的牧羊人。</p>
+              <p class="jp">でも最初のクリスマス、主の栄光が照らしたのは祭司ではなく、一番遠いと思われていた羊飼いたちでした。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#9E2A2B;--sec-dc:#E07A7B;">
+              <p class="tw">這件事，到底在告訴我們什麼呢？</p>
+              <p class="jp">このことは、私たちにどんな意味を示しているのでしょうか？</p>
+            </article>
+            
+      </div>
+    </section>
+    
+    <section class="sermon-section" id="sec-3" style="--sec-c:#B57B1B;--sec-dc:#ECCB7A;">
+      <div class="sec-header">
+        <span class="sec-badge">3</span>
+        <div class="sec-titles">
+          <h2 class="sec-tw">① 關乎所有人的大喜信息</h2>
+          <div class="sec-jp">① すべての人のための大きな喜び</div>
+        </div>
+      </div>
+      <div class="cards-list">
+        
+            <article class="card" style="--sec-c:#B57B1B;--sec-dc:#ECCB7A;">
+              <p class="tw">第一點，耶穌的降生，真的是為了所有人的。</p>
+              <p class="jp">1つ目は、イエスさまの誕生が、ほんとうにすべての人のためのものだということです。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#B57B1B;--sec-dc:#ECCB7A;">
+              <p class="tw">祂並不是只為少數特別的人而來的。</p>
+              <p class="jp">ごく限られた人だけのものではありませんでした。</p>
+            </article>
+            
+            <article class="card scripture">
+              <div class="scripture-tag">聖經經文 / 聖書</div>
+              <p class="tw">天使也說，他們要報一個「關乎萬民的大喜信息」。</p>
+              <p class="jp">天使も、「この民全体に与えられる、大きな喜び」を伝えに来ました。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#B57B1B;--sec-dc:#ECCB7A;">
+              <p class="tw">耶穌降生到這個世界上，不是只為了社會上層的少數人。</p>
+              <p class="jp">上流階級の特別な人たちだけのために、イエスさまはお生まれになったのではありません。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#B57B1B;--sec-dc:#ECCB7A;">
+              <p class="tw">而是真真正正地，為了每一個人來到這個世界上。</p>
+              <p class="jp">文字通り、すべての人のために、イエスさまはこの世界にお生まれになりました。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#B57B1B;--sec-dc:#ECCB7A;">
+              <p class="tw">就像牧羊人一樣，那些被人看不起、在社會上比較軟弱、被壓在底層的人，反而聽到了福音。</p>
+              <p class="jp">羊飼いたちのように、人から見下され、弱く低くされていた人たちに福音は伝えられました。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#B57B1B;--sec-dc:#ECCB7A;">
+              <p class="tw">這代表在這個好消息裡，沒有任何一個人是被漏掉的。</p>
+              <p class="jp">つまり、このよい知らせから漏れている人は、だれもいないということです。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#B57B1B;--sec-dc:#ECCB7A;">
+              <p class="tw">甚至那些被排擠在宗教聚會之外的人，耶穌的好消息更是特別為他們而宣告的。</p>
+              <p class="jp">当時の宗教的な集まりに入れず、締め出されていたような人たちのためにこそ、知らせは告げられました。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#B57B1B;--sec-dc:#ECCB7A;">
+              <p class="tw">而且，這個消息會帶來極大的喜樂。</p>
+              <p class="jp">そして、この知らせは大きな喜びをもたらします。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#B57B1B;--sec-dc:#ECCB7A;">
+              <p class="tw">本來是上帝的耶穌，竟然以一個小嬰兒的樣子降生。</p>
+              <p class="jp">神さまであるイエスさまが、赤ちゃんとしてお生まれになりました。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#B57B1B;--sec-dc:#ECCB7A;">
+              <p class="tw">平時只要有小嬰兒出生，爸媽、親戚跟朋友都會非常開心對吧。</p>
+              <p class="jp">赤ちゃんが生まれると、家族や親せき、友だちはみんな喜びますね。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#B57B1B;--sec-dc:#ECCB7A;">
+              <p class="tw">但很少會因為一個嬰兒的出生，讓全世界都跟著充滿喜樂。</p>
+              <p class="jp">でも、ひとりの赤ちゃんの誕生が、世界中に喜びを広げることはほとんどありません。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#B57B1B;--sec-dc:#ECCB7A;">
+              <p class="tw">可是耶穌的降生，卻是為全世界、為每一個人帶來喜樂。</p>
+              <p class="jp">でもイエスさまの誕生は、世界中で、すべての人に喜びをもたらすものでした。</p>
+            </article>
+            
+      </div>
+    </section>
+    
+    <section class="sermon-section" id="sec-4" style="--sec-c:#1F535C;--sec-dc:#6EB5C0;">
+      <div class="sec-header">
+        <span class="sec-badge">4</span>
+        <div class="sec-titles">
+          <h2 class="sec-tw">② 救主的降生</h2>
+          <div class="sec-jp">② 救い主の誕生</div>
+        </div>
+      </div>
+      <div class="cards-list">
+        
+            <article class="card" style="--sec-c:#1F535C;--sec-dc:#6EB5C0;">
+              <p class="tw">第二點，天使宣告了耶穌就是那位「救主」，也是「主基督」。</p>
+              <p class="jp">2つ目は、イエスさまが「救い主」であり、「主キリスト」であるということです。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#1F535C;--sec-dc:#6EB5C0;">
+              <p class="tw">「基督」的意思，就是上帝特別揀選的那一位。</p>
+              <p class="jp">「キリスト」とは、神さまによって特別に選ばれたお方、という意味です。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#1F535C;--sec-dc:#6EB5C0;">
+              <p class="tw">「主」的意思，就是我們應該信賴、應該順服的對象。</p>
+              <p class="jp">「主」とは、私たちが信頼して従うべきお方、ということです。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#1F535C;--sec-dc:#6EB5C0;">
+              <p class="tw">聖經教導我們，只有上帝才是我們生命的主。</p>
+              <p class="jp">聖書は、神さまだけが私たちの主であると教えています。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#1F535C;--sec-dc:#6EB5C0;">
+              <p class="tw">那麼，「救主」又是什麼意思呢？</p>
+              <p class="jp">では、「救い主」とはどんな意味でしょうか？</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#1F535C;--sec-dc:#6EB5C0;">
+              <p class="tw">救主，就是那位把我們從「罪」裡面解放出來的主，這個罪讓我們抗拒回到上帝面前。</p>
+              <p class="jp">救い主は、私たちが神さまとのよい関係にもどることをこばむ性質、「罪」から解放してくださるお方です。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#1F535C;--sec-dc:#6EB5C0;">
+              <p class="tw">靠我們自己，根本沒有辦法從這種狀態裡掙脫出來。</p>
+              <p class="jp">私たち自身では、どうやってもその罪から抜け出すことができません。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#1F535C;--sec-dc:#6EB5C0;">
+              <p class="tw">只要一直留在罪的本性裡，我們就離上帝原本要給我們的關係越來越遠。</p>
+              <p class="jp">罪の性質をもったままでは、いつも神さまと一緒にいるという本来の関係から遠いままです。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#1F535C;--sec-dc:#6EB5C0;">
+              <p class="tw">那樣的狀態，其實就是「靈魂的死亡」。</p>
+              <p class="jp">それは、「魂の死」を意味します。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#1F535C;--sec-dc:#6EB5C0;">
+              <p class="tw">不過，上帝並不願意我們一直停留在這樣的狀態裡。</p>
+              <p class="jp">でも神さまは、私たちがそのままの状態にいつづけることを望まれませんでした。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#1F535C;--sec-dc:#6EB5C0;">
+              <p class="tw">所以，耶穌親自來到這個世界上，代替我們，成為獻給上帝的祭物。</p>
+              <p class="jp">だからイエスさまが、私たちの代わりに、神さまへのささげものとなるために来られました。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#1F535C;--sec-dc:#6EB5C0;">
+              <p class="tw">祂流下寶血，就是為了讓我們的罪能夠得到赦免。</p>
+              <p class="jp">その血によって、私たちの罪がゆるされるためです。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#1F535C;--sec-dc:#6EB5C0;">
+              <p class="tw">耶穌，就是我們能夠重新跟上帝恢復連結的唯一道路。</p>
+              <p class="jp">私たちが神さまとのつながりに生きるための、ただ一つの道がイエスさまです。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#1F535C;--sec-dc:#6EB5C0;">
+              <p class="tw">聖誕節，就是在慶祝這一位救主來到我們當中。</p>
+              <p class="jp">クリスマスは、そのお方がお生まれになったことをお祝いする日です。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#1F535C;--sec-dc:#6EB5C0;">
+              <p class="tw">如果耶穌沒有降生，我們不管怎麼努力，都沒辦法逃離「靈魂的死亡」。</p>
+              <p class="jp">もしイエスさまがお生まれにならなかったら、私たちは「魂の死」から抜け出すことはできませんでした。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#1F535C;--sec-dc:#6EB5C0;">
+              <p class="tw">但因為耶穌來了，只要我們願意相信，跟上帝的關係就能被恢復。</p>
+              <p class="jp">でもイエスさまが来てくださったので、私たちは信じるだけで神さまとの関係が回復されます。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#1F535C;--sec-dc:#6EB5C0;">
+              <p class="tw">當我們相信耶穌為我死、也復活了，我們就能回到本來該在的地方。</p>
+              <p class="jp">イエスさまが私のために死なれ、復活されたことを信じるとき、本来いるべきところへもどれるのです。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#1F535C;--sec-dc:#6EB5C0;">
+              <p class="tw">這就是為什麼，我們每年都要慶祝聖誕節。</p>
+              <p class="jp">だからこそ、クリスマスは毎年お祝いされます。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#1F535C;--sec-dc:#6EB5C0;">
+              <p class="tw">而最適合這個季節的慶祝方式，就是向耶穌獻上感謝。</p>
+              <p class="jp">この時期にふさわしい祝い方は、イエスさまに感謝することです。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#1F535C;--sec-dc:#6EB5C0;">
+              <p class="tw">相信耶穌真的是為我而降生的，並且把耶穌當作「主基督」來接受祂。</p>
+              <p class="jp">そして、イエスさまが私のために生まれたと信じ、「主キリスト」としてお迎えすることです。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#1F535C;--sec-dc:#6EB5C0;">
+              <p class="tw">當我們這樣做的時候，我們就能踏上新生命的道路了。</p>
+              <p class="jp">そのとき、私たちは新しい命の道へと歩き始めることができます。</p>
+            </article>
+            
+      </div>
+    </section>
+    
+
+  <div class="slogan-box">
+    <div class="slogan-header">核心信息 / コアメッセージ</div>
+    <div class="slogan-body">
+      <p class="slogan-tw">聖誕節，是關乎所有人的大喜信息，也是慶祝救主耶穌為我們降生的日子。</p>
+      <p class="slogan-jp">クリスマスは、すべての人のための大きな喜びであり、救い主イエスさまがお生まれになったお祝いです。</p>
+    </div>
+  </div>
+
+  <a class="back-top" href="#top">↑ 回到頂端 / 上にもどる</a>
+</main>
+
+<script>
+(function() {
+  const root = document.documentElement;
+  const bar = document.getElementById('progressBar');
+  const themeBtn = document.getElementById('themeBtn');
+
+  function updateProgress() {
+    const max = root.scrollHeight - window.innerHeight;
+    const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+    bar.style.width = pct + '%';
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+
+  document.querySelectorAll('[data-set-lang]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const val = btn.getAttribute('data-set-lang');
+      root.setAttribute('data-lang', val);
+      document.querySelectorAll('[data-set-lang]').forEach(b => b.classList.toggle('active', b === btn));
+    });
+  });
+
+  document.querySelectorAll('[data-set-size]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const val = btn.getAttribute('data-set-size');
+      root.setAttribute('data-size', val);
+      document.querySelectorAll('[data-set-size]').forEach(b => b.classList.toggle('active', b === btn));
+      updateProgress();
+    });
+  });
+
+  themeBtn.addEventListener('click', () => {
+    const isDark = root.getAttribute('data-theme') === 'dark';
+    root.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    themeBtn.textContent = isDark ? '🌙' : '☀';
+  });
+})();
+</script>
+</body>
+</html>
