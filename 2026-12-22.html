@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light" data-lang="both" data-size="md">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>勝過人心算計的上帝智慧｜人に左右されない神さまの知恵</title>
+<style>
+  :root {
+    --bg: #FAFBFD;
+    --surface: #FFFFFF;
+    --toolbar-bg: rgba(250, 251, 253, 0.94);
+    --text-tw: #1A2433;
+    --text-jp: #3A4958;
+    --muted: #52606D;
+    --border: #D9E2EC;
+    --scripture-bg: #FDF6E3;
+    --scripture-border: #DFC684;
+    --amber: #A6721F;
+    --amber-light: #EBD08A;
+    --navy: #1E3A5F;
+    --teal: #2C6270;
+    --slogan-bg: #F3F6FA;
+    --tw-size: 19px;
+    --jp-size: 15.5px;
+    --line-h: 1.66;
+    --sec-title-size: 20px;
+  }
+
+  html[data-theme="dark"] {
+    --bg: #111821;
+    --surface: #1A2430;
+    --toolbar-bg: rgba(17, 24, 33, 0.94);
+    --text-tw: #F2F5F9;
+    --text-jp: #C3CEDB;
+    --muted: #93A3B5;
+    --border: #2C3B4D;
+    --scripture-bg: #262216;
+    --scripture-border: #6E5827;
+    --slogan-bg: #1B2838;
+  }
+
+  html[data-size="sm"] { --tw-size: 16px; --jp-size: 13.5px; --sec-title-size: 18px; }
+  html[data-size="md"] { --tw-size: 19px; --jp-size: 15.5px; --sec-title-size: 20px; }
+  html[data-size="lg"] { --tw-size: 23px; --jp-size: 18.5px; --sec-title-size: 23px; }
+  html[data-size="xl"] { --tw-size: 27px; --jp-size: 21.5px; --sec-title-size: 26px; }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text-tw);
+    font-family: 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei',
+                 'Noto Sans CJK JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', system-ui, sans-serif;
+    letter-spacing: 0.03em;
+    -webkit-font-smoothing: antialiased;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--toolbar-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .toolbar-inner {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .tool-group { display: inline-flex; align-items: center; gap: 4px; }
+  .nav-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffffff;
+    background: var(--sec-c);
+  }
+  html[data-theme="dark"] .nav-pill { background: var(--sec-dc); color: #111821; }
+  .ctrl-btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-tw);
+    border-radius: 6px;
+    padding: 5px 8px;
+    font-size: 12px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    line-height: 1.1;
+  }
+  .ctrl-btn.active { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
+  html[data-theme="dark"] .ctrl-btn.active { background: var(--amber-light); color: #111821; border-color: var(--amber-light); }
+
+  .progress-track { width: 100%; height: 3px; background: transparent; }
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--teal), var(--amber));
+    transition: width 0.08s linear;
+  }
+
+  .container { max-width: 600px; margin: 0 auto; padding: 0 14px 48px 14px; }
+
+  .hero {
+    background: var(--navy);
+    color: #FFFFFF;
+    margin: 0 -14px 20px -14px;
+    padding: 34px 20px 28px 20px;
+    border-top: 5px solid #C59B43;
+    border-bottom: 5px solid var(--teal);
+  }
+  .hero-kicker { font-size: 12.5px; font-weight: 700; letter-spacing: 0.05em; color: var(--amber-light); margin-bottom: 10px; }
+  .hero h1 { margin: 0 0 10px 0; font-size: 28px; line-height: 1.32; font-weight: 700; letter-spacing: 0.02em; color: #FFFFFF; }
+  .hero-divider { width: 56px; height: 3px; background: #5B9AA9; margin: 0 0 10px 0; }
+  .hero-jp { font-size: 17px; font-weight: 700; color: #DCE5EF; margin-bottom: 14px; }
+  .hero-passage { font-size: 14.5px; font-weight: 700; color: var(--amber-light); line-height: 1.55; }
+
+  .sermon-section { scroll-margin-top: 62px; margin-bottom: 28px; }
+  .sec-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+    border-bottom: 2.5px solid var(--sec-c);
+  }
+  html[data-theme="dark"] .sec-header { border-bottom-color: var(--sec-dc); }
+  .sec-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--sec-c);
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  html[data-theme="dark"] .sec-badge { background: var(--sec-dc); color: #111821; }
+  .sec-tw { margin: 0; font-size: var(--sec-title-size); font-weight: 700; line-height: 1.3; color: var(--sec-c); }
+  html[data-theme="dark"] .sec-tw { color: var(--sec-dc); }
+  .sec-jp { font-size: calc(var(--sec-title-size) * 0.72); color: var(--muted); margin-top: 3px; line-height: 1.35; }
+
+  .cards-list { display: flex; flex-direction: column; gap: 12px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-inline-start: 5px solid var(--sec-c);
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+  }
+  html[data-theme="dark"] .card { border-inline-start-color: var(--sec-dc); }
+  .card.scripture {
+    background: var(--scripture-bg);
+    border: 1px solid var(--scripture-border);
+    border-inline-start: 5px solid var(--amber);
+  }
+  .scripture-tag {
+    display: inline-block;
+    background: var(--amber);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+  }
+  .tw { margin: 0 0 8px 0; font-size: var(--tw-size); font-weight: 700; line-height: var(--line-h); color: var(--text-tw); }
+  .jp { margin: 0; font-size: var(--jp-size); font-weight: 400; line-height: var(--line-h); color: var(--text-jp); }
+
+  html[data-lang="tw"] .jp { display: none; }
+  html[data-lang="tw"] .tw { margin-bottom: 0; }
+  html[data-lang="jp"] .tw { display: none; }
+
+  .slogan-box {
+    margin-top: 24px;
+    border: 1.5px solid var(--navy);
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--slogan-bg);
+  }
+  html[data-theme="dark"] .slogan-box { border-color: #7EA8D8; }
+  .slogan-header { background: var(--navy); color: #FFFFFF; font-size: 13px; font-weight: 700; letter-spacing: 0.04em; padding: 7px 16px; }
+  .slogan-body { padding: 14px 16px; }
+  .slogan-tw { margin: 0 0 8px 0; font-size: var(--tw-size); font-weight: 700; line-height: var(--line-h); color: var(--text-tw); }
+  .slogan-jp { margin: 0; font-size: var(--jp-size); line-height: var(--line-h); color: var(--text-jp); }
+
+  .back-top {
+    display: block;
+    text-align: center;
+    margin: 28px auto 0 auto;
+    width: fit-content;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body id="top">
+
+<header class="toolbar" aria-label="閱讀設定">
+  <div class="toolbar-inner">
+    <nav class="tool-group" aria-label="章節">
+      <a class="nav-pill" href="#sec-1" style="--sec-c:#1E3A5F;--sec-dc:#7EA8D8;">1</a><a class="nav-pill" href="#sec-2" style="--sec-c:#2C6270;--sec-dc:#76B7C7;">2</a><a class="nav-pill" href="#sec-3" style="--sec-c:#A6721F;--sec-dc:#E6BD6A;">3</a><a class="nav-pill" href="#sec-4" style="--sec-c:#3B6B5C;--sec-dc:#7FB9A6;">4</a>
+    </nav>
+    <div class="tool-group" role="group" aria-label="語言">
+      <button class="ctrl-btn active" data-set-lang="both">雙語</button>
+      <button class="ctrl-btn" data-set-lang="tw">國語</button>
+      <button class="ctrl-btn" data-set-lang="jp">日語</button>
+    </div>
+    <div class="tool-group" role="group" aria-label="文字大小">
+      <button class="ctrl-btn" data-set-size="sm">小</button>
+      <button class="ctrl-btn active" data-set-size="md">中</button>
+      <button class="ctrl-btn" data-set-size="lg">大</button>
+      <button class="ctrl-btn" data-set-size="xl">特大</button>
+    </div>
+    <button class="ctrl-btn" id="themeBtn" aria-label="深淺色切換">🌙</button>
+  </div>
+  <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+</header>
+
+<main class="container">
+  <div class="hero">
+    <div class="hero-kicker">手機閱讀版｜國語・やさしい日本語</div>
+    <h1>勝過人心算計的上帝智慧</h1>
+    <div class="hero-divider"></div>
+    <div class="hero-jp">人に左右されない神さまの知恵</div>
+    <div class="hero-passage">馬太福音 2:13-21<br>マタイによる福音書 2章13-21節</div>
+  </div>
+
+  
+    <section class="sermon-section" id="sec-1" style="--sec-c:#1E3A5F;--sec-dc:#7EA8D8;">
+      <div class="sec-header">
+        <span class="sec-badge">1</span>
+        <div class="sec-titles">
+          <h2 class="sec-tw">希律王是個什麼樣的人</h2>
+          <div class="sec-jp">ヘロデ王という人物</div>
+        </div>
+      </div>
+      <div class="cards-list">
+        
+            <article class="card" style="--sec-c:#1E3A5F;--sec-dc:#7EA8D8;">
+              <p class="tw">今天，我們一起來讀馬太福音 2章13節到21節。</p>
+              <p class="jp">今日は、マタイによる福音書2章13節から21節を開きます。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#1E3A5F;--sec-dc:#7EA8D8;">
+              <p class="tw">耶穌降生的時候，有一群博士被一顆奇妙的星帶領著，從東方來到了耶路撒冷。</p>
+              <p class="jp">イエスさまがお生まれになったとき、不思議な星に導かれて、東方から博士たちがやって来ました。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#1E3A5F;--sec-dc:#7EA8D8;">
+              <p class="tw">他們跑去問希律王說：「我們看見一顆星，知道有一位新王誕生了。請問那位王在哪裡呢？」</p>
+              <p class="jp">博士たちはヘロデ王に、「新しい王さまがお生まれになりました。私たちは星でそれを知りました。そのお方はどこですか？」とたずねました。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#1E3A5F;--sec-dc:#7EA8D8;">
+              <p class="tw">不用說，希律王就是當時統治猶太地區的王。</p>
+              <p class="jp">ヘロデ王は、そのころユダヤを治めていた王でした。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#1E3A5F;--sec-dc:#7EA8D8;">
+              <p class="tw">不過，他並不是靠正當的方法坐上王位的。</p>
+              <p class="jp">けれども、正しい方法で王になったわけではありませんでした。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#1E3A5F;--sec-dc:#7EA8D8;">
+              <p class="tw">他是靠著羅馬帝國的勢力，才當上猶太的王。</p>
+              <p class="jp">ヘロデはローマの力を借りて、ユダヤの王になりました。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#1E3A5F;--sec-dc:#7EA8D8;">
+              <p class="tw">所以，當時的猶太人都把他當成「靠關係爬上來的外國人」。</p>
+              <p class="jp">そのため、ユダヤの人たちからは「成り上がりの外国人」と見られていたようです。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#1E3A5F;--sec-dc:#7EA8D8;">
+              <p class="tw">希律王自己心裡，肯定也非常清楚大家怎麼看他。</p>
+              <p class="jp">そのことは、ヘロデ自身もよく知っていたでしょう。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#1E3A5F;--sec-dc:#7EA8D8;">
+              <p class="tw">在歷史上，希律王就是個超級多疑的人。</p>
+              <p class="jp">ヘロデは、人をとてもうたがう性格（猜疑心の強い人物）だったことで知られています。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#1E3A5F;--sec-dc:#7EA8D8;">
+              <p class="tw">只要他覺得誰威脅到自己的權位，就算是老婆跟親生小孩，他也毫不留情地處決。</p>
+              <p class="jp">自分の立場や権力をおびやかすと感じたら、妻や子どもでさえ、容赦なく殺してしまいました。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#1E3A5F;--sec-dc:#7EA8D8;">
+              <p class="tw">他也因為害怕老百姓不滿造反，甚至蓋了一座非常龐大的要塞。</p>
+              <p class="jp">人々の不満を恐れて、とても大きな要塞を建てたことでも知られています。</p>
+            </article>
+            
+      </div>
+    </section>
+    
+    <section class="sermon-section" id="sec-2" style="--sec-c:#2C6270;--sec-dc:#76B7C7;">
+      <div class="sec-header">
+        <span class="sec-badge">2</span>
+        <div class="sec-titles">
+          <h2 class="sec-tw">心裡不安的希律王與全城百姓</h2>
+          <div class="sec-jp">動揺した王とエルサレムの人々</div>
+        </div>
+      </div>
+      <div class="cards-list">
+        
+            <article class="card" style="--sec-c:#2C6270;--sec-dc:#76B7C7;">
+              <p class="tw">偏偏就在這樣的人面前，出現了幾位研究星象的學者。</p>
+              <p class="jp">まさにそんなヘロデのところに、星を研究する学者が現れました。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#2C6270;--sec-dc:#76B7C7;">
+              <p class="tw">而且他們還當著希律這個「王」的面問：「請問新生的王在哪裡？」</p>
+              <p class="jp">そして「王」であるヘロデに向かって、「新しい王はどこにいますか？」とたずねたのです。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#2C6270;--sec-dc:#76B7C7;">
+              <p class="tw">難怪馬太福音 2章3節會這樣寫：</p>
+              <p class="jp">ですから、マタイ2章3節にあるように、ヘロデ王も人々も動揺しました。</p>
+            </article>
+            
+            <article class="card scripture">
+              <div class="scripture-tag">聖經經文 / 聖書</div>
+              <p class="tw">「希律王聽見了，就心裡不安；耶路撒冷合城的人也都不安。」（馬太福音 2:3）</p>
+              <p class="jp">「これを聞いて、ヘロデ王は動揺した。エルサレム中の人々も王と同じであった。」（マタイ 2:3）</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#2C6270;--sec-dc:#76B7C7;">
+              <p class="tw">因為這等於是公開宣告，有人要來威脅他的權位了。</p>
+              <p class="jp">自分の権威をおびやかす人が現れたことを、みんなの前で知らされたからです。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#2C6270;--sec-dc:#76B7C7;">
+              <p class="tw">而耶路撒冷的百姓都很清楚希律有多可怕，心裡一定也在想：「完了，他這次又要幹什麼了？」</p>
+              <p class="jp">ヘロデがどんな人物か知っていたエルサレムの人々も、「王が今度は何をするのか」と気が気でなかったでしょう。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#2C6270;--sec-dc:#76B7C7;">
+              <p class="tw">透過博士們提供的消息，大家知道了耶穌生在伯利恆。</p>
+              <p class="jp">博士たちの情報から、イエスさまはベツレヘムでお生まれになったことがわかります。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#2C6270;--sec-dc:#76B7C7;">
+              <p class="tw">不過，博士們受了上帝的指引，沒有把耶穌在哪裡告訴希律，就直接回國了。</p>
+              <p class="jp">けれども博士たちは、神さまに導かれて、イエスさまがいる場所をヘロデに教えずに国へ帰りました。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#2C6270;--sec-dc:#76B7C7;">
+              <p class="tw">這件事，簡直是在希律的怒火上又澆了一桶油。</p>
+              <p class="jp">そのことは、ヘロデの怒りにさらに油を注ぎました。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#2C6270;--sec-dc:#76B7C7;">
+              <p class="tw">於是，希律就下令把伯利恆和周圍所有兩歲以下的小孩全部殺掉。</p>
+              <p class="jp">そこでヘロデは、ベツレヘムとその周りにいる、2歳以下の子どもたちをみんな殺してしまいました。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#2C6270;--sec-dc:#76B7C7;">
+              <p class="tw">光看這件事，就知道希律王到底有多多疑、多殘暴了。</p>
+              <p class="jp">この出来事だけでも、ヘロデがどれだけうたぐり深く恐ろしい王だったかがよくわかります。</p>
+            </article>
+            
+      </div>
+    </section>
+    
+    <section class="sermon-section" id="sec-3" style="--sec-c:#A6721F;--sec-dc:#E6BD6A;">
+      <div class="sec-header">
+        <span class="sec-badge">3</span>
+        <div class="sec-titles">
+          <h2 class="sec-tw">遠遠超過希律的上帝智慧</h2>
+          <div class="sec-jp">ヘロデを上回る神さまの知恵</div>
+        </div>
+      </div>
+      <div class="cards-list">
+        
+            <article class="card" style="--sec-c:#A6721F;--sec-dc:#E6BD6A;">
+              <p class="tw">希律王一定以為，自己已經把那個「真正的王」給除掉了。</p>
+              <p class="jp">ヘロデはこれで、「ほんとうの王」になるはずだった人の芽を摘んだと思ったはずです。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#A6721F;--sec-dc:#E6BD6A;">
+              <p class="tw">但是，上帝的智慧，遠遠超過希律王的算計。</p>
+              <p class="jp">けれども、神さまの知恵は、ヘロデの知恵をはるかに上回っていました。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#A6721F;--sec-dc:#E6BD6A;">
+              <p class="tw">在希律下令屠殺之前，主早就透過天使去警告馬利亞和約瑟了。</p>
+              <p class="jp">ヘロデが命令を出す前に、主は天使を通してマリヤたちに逃げ道をお知らせになりました。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#A6721F;--sec-dc:#E6BD6A;">
+              <p class="tw">所以，耶穌一家人平安地逃過了這場大屠殺。</p>
+              <p class="jp">そのため、イエスさまたちはこの大虐殺から守られ、のがれることができたのです。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#A6721F;--sec-dc:#E6BD6A;">
+              <p class="tw">面對像希律這麼有權勢的人，我們有時候也會覺得，好像所有事都要看他的臉色、聽他的。</p>
+              <p class="jp">ヘロデのような強い権力者がいると、私たちはすべてがその人の気分で決まると思ってしまうことがあります。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#A6721F;--sec-dc:#E6BD6A;">
+              <p class="tw">但是，上帝的救恩計畫，完全沒有受到希律情緒的影響。</p>
+              <p class="jp">けれども、神さまの救いの計画は、ヘロデの気分に影響されませんでした。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#A6721F;--sec-dc:#E6BD6A;">
+              <p class="tw">希律再怎麼發脾氣，也動搖不了上帝的心意。</p>
+              <p class="jp">ヘロデごときの気分に左右されることはなかったのです。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#A6721F;--sec-dc:#E6BD6A;">
+              <p class="tw">不管希律王怎麼處心積慮，他都沒有辦法攔阻耶穌的救恩計畫。</p>
+              <p class="jp">ヘロデがどんなに手をつくしても、イエスさまの救いの計画をじゃますることはできませんでした。</p>
+            </article>
+            
+      </div>
+    </section>
+    
+    <section class="sermon-section" id="sec-4" style="--sec-c:#3B6B5C;--sec-dc:#7FB9A6;">
+      <div class="sec-header">
+        <span class="sec-badge">4</span>
+        <div class="sec-titles">
+          <h2 class="sec-tw">信靠的不是人，而是上帝</h2>
+          <div class="sec-jp">人ではなく、神さまに信頼する</div>
+        </div>
+      </div>
+      <div class="cards-list">
+        
+            <article class="card" style="--sec-c:#3B6B5C;--sec-dc:#7FB9A6;">
+              <p class="tw">我們在日常生活中，也很容易受到別人的話語或臉色影響。</p>
+              <p class="jp">私たちも毎日、目に見える人の言葉や行動に心を揺さぶられることが多いです。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#3B6B5C;--sec-dc:#7FB9A6;">
+              <p class="tw">不過，我們要記得：上帝的智慧，遠遠超過人所能想的。</p>
+              <p class="jp">でも、神さまの知恵は人のそれをはるかに上回っていることを、忘れないで歩んでいきたいですね。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#3B6B5C;--sec-dc:#7FB9A6;">
+              <p class="tw">不管人想出再多手段、再怎麼算計，都不可能勝過上帝的智慧。</p>
+              <p class="jp">人がどれだけ計画やたくらみを考えても、神さまの知恵にかなうことはありません。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#3B6B5C;--sec-dc:#7FB9A6;">
+              <p class="tw">我們所要信靠的，不是人，而是這位掌權的上帝。</p>
+              <p class="jp">私たちは人ではなく、神さまに信頼して生きていくのです。</p>
+            </article>
+            
+      </div>
+    </section>
+    
+
+  <div class="slogan-box">
+    <div class="slogan-header">核心信息 / コアメッセージ</div>
+    <div class="slogan-body">
+      <p class="slogan-tw">不管人怎麼算計、怎麼阻擋，都攔不住上帝的救恩計畫。我們信靠的不是人，而是上帝。</p>
+      <p class="slogan-jp">人の知恵や言動がどうであっても、神さまの救いの計画は止められません。私たちは人ではなく、神さまに信頼します。</p>
+    </div>
+  </div>
+
+  <a class="back-top" href="#top">↑ 回到頂端 / 上にもどる</a>
+</main>
+
+<script>
+(function() {
+  const root = document.documentElement;
+  const bar = document.getElementById('progressBar');
+  const themeBtn = document.getElementById('themeBtn');
+
+  function updateProgress() {
+    const max = root.scrollHeight - window.innerHeight;
+    const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+    bar.style.width = pct + '%';
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+
+  document.querySelectorAll('[data-set-lang]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const val = btn.getAttribute('data-set-lang');
+      root.setAttribute('data-lang', val);
+      document.querySelectorAll('[data-set-lang]').forEach(b => b.classList.toggle('active', b === btn));
+    });
+  });
+
+  document.querySelectorAll('[data-set-size]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const val = btn.getAttribute('data-set-size');
+      root.setAttribute('data-size', val);
+      document.querySelectorAll('[data-set-size]').forEach(b => b.classList.toggle('active', b === btn));
+      updateProgress();
+    });
+  });
+
+  themeBtn.addEventListener('click', () => {
+    const isDark = root.getAttribute('data-theme') === 'dark';
+    root.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    themeBtn.textContent = isDark ? '🌙' : '☀';
+  });
+})();
+</script>
+</body>
+</html>
