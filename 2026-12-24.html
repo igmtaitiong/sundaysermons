@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light" data-lang="both" data-size="md">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>從上帝而來的安慰與平安｜神さまからの慰めと平和</title>
+<style>
+  :root {
+    --bg: #FCFBF8;
+    --surface: #FFFFFF;
+    --toolbar-bg: rgba(250, 251, 253, 0.94);
+    --text-tw: #1A2433;
+    --text-jp: #3A4958;
+    --muted: #52606D;
+    --border: #D9E2EC;
+    --scripture-bg: #FDF6E3;
+    --scripture-border: #DFC684;
+    --amber: #A47E2C;
+    --amber-light: #F0D896;
+    --navy: #1E4335;
+    --teal: #7C2D36;
+    --slogan-bg: #F2F6F4;
+    --tw-size: 19px;
+    --jp-size: 15.5px;
+    --line-h: 1.66;
+    --sec-title-size: 20px;
+  }
+
+  html[data-theme="dark"] {
+    --bg: #111821;
+    --surface: #1A2430;
+    --toolbar-bg: rgba(17, 24, 33, 0.94);
+    --text-tw: #F2F5F9;
+    --text-jp: #C3CEDB;
+    --muted: #93A3B5;
+    --border: #2C3B4D;
+    --scripture-bg: #262216;
+    --scripture-border: #6E5827;
+    --slogan-bg: #1B2838;
+  }
+
+  html[data-size="sm"] { --tw-size: 16px; --jp-size: 13.5px; --sec-title-size: 18px; }
+  html[data-size="md"] { --tw-size: 19px; --jp-size: 15.5px; --sec-title-size: 20px; }
+  html[data-size="lg"] { --tw-size: 23px; --jp-size: 18.5px; --sec-title-size: 23px; }
+  html[data-size="xl"] { --tw-size: 27px; --jp-size: 21.5px; --sec-title-size: 26px; }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text-tw);
+    font-family: 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei',
+                 'Noto Sans CJK JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', system-ui, sans-serif;
+    letter-spacing: 0.03em;
+    -webkit-font-smoothing: antialiased;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--toolbar-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .toolbar-inner {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .tool-group { display: inline-flex; align-items: center; gap: 4px; }
+  .nav-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffffff;
+    background: var(--sec-c);
+  }
+  html[data-theme="dark"] .nav-pill { background: var(--sec-dc); color: #111821; }
+  .ctrl-btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-tw);
+    border-radius: 6px;
+    padding: 5px 8px;
+    font-size: 12px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    line-height: 1.1;
+  }
+  .ctrl-btn.active { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
+  html[data-theme="dark"] .ctrl-btn.active { background: var(--amber-light); color: #111821; border-color: var(--amber-light); }
+
+  .progress-track { width: 100%; height: 3px; background: transparent; }
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--teal), var(--amber));
+    transition: width 0.08s linear;
+  }
+
+  .container { max-width: 600px; margin: 0 auto; padding: 0 14px 48px 14px; }
+
+  .hero {
+    background: var(--navy);
+    color: #FFFFFF;
+    margin: 0 -14px 20px -14px;
+    padding: 34px 20px 28px 20px;
+    border-top: 5px solid #C9A24B;
+    border-bottom: 5px solid var(--teal);
+  }
+  .hero-kicker { font-size: 12.5px; font-weight: 700; letter-spacing: 0.05em; color: var(--amber-light); margin-bottom: 10px; }
+  .hero h1 { margin: 0 0 10px 0; font-size: 28px; line-height: 1.32; font-weight: 700; letter-spacing: 0.02em; color: #FFFFFF; }
+  .hero-divider { width: 56px; height: 3px; background: #C9A24B; margin: 0 0 10px 0; }
+  .hero-jp { font-size: 17px; font-weight: 700; color: #DCE5EF; margin-bottom: 14px; }
+  .hero-passage { font-size: 14.5px; font-weight: 700; color: var(--amber-light); line-height: 1.55; }
+
+  .sermon-section { scroll-margin-top: 62px; margin-bottom: 28px; }
+  .sec-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+    border-bottom: 2.5px solid var(--sec-c);
+  }
+  html[data-theme="dark"] .sec-header { border-bottom-color: var(--sec-dc); }
+  .sec-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--sec-c);
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  html[data-theme="dark"] .sec-badge { background: var(--sec-dc); color: #111821; }
+  .sec-tw { margin: 0; font-size: var(--sec-title-size); font-weight: 700; line-height: 1.3; color: var(--sec-c); }
+  html[data-theme="dark"] .sec-tw { color: var(--sec-dc); }
+  .sec-jp { font-size: calc(var(--sec-title-size) * 0.72); color: var(--muted); margin-top: 3px; line-height: 1.35; }
+
+  .cards-list { display: flex; flex-direction: column; gap: 12px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-inline-start: 5px solid var(--sec-c);
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+  }
+  html[data-theme="dark"] .card { border-inline-start-color: var(--sec-dc); }
+  .card.scripture {
+    background: var(--scripture-bg);
+    border: 1px solid var(--scripture-border);
+    border-inline-start: 5px solid var(--amber);
+  }
+  .scripture-tag {
+    display: inline-block;
+    background: var(--amber);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+  }
+  .tw { margin: 0 0 8px 0; font-size: var(--tw-size); font-weight: 700; line-height: var(--line-h); color: var(--text-tw); }
+  .jp { margin: 0; font-size: var(--jp-size); font-weight: 400; line-height: var(--line-h); color: var(--text-jp); }
+
+  html[data-lang="tw"] .jp { display: none; }
+  html[data-lang="tw"] .tw { margin-bottom: 0; }
+  html[data-lang="jp"] .tw { display: none; }
+
+  .slogan-box {
+    margin-top: 24px;
+    border: 1.5px solid var(--navy);
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--slogan-bg);
+  }
+  html[data-theme="dark"] .slogan-box { border-color: #6EC49E; }
+  .slogan-header { background: var(--navy); color: #FFFFFF; font-size: 13px; font-weight: 700; letter-spacing: 0.04em; padding: 7px 16px; }
+  .slogan-body { padding: 14px 16px; }
+  .slogan-tw { margin: 0 0 8px 0; font-size: var(--tw-size); font-weight: 700; line-height: var(--line-h); color: var(--text-tw); }
+  .slogan-jp { margin: 0; font-size: var(--jp-size); line-height: var(--line-h); color: var(--text-jp); }
+
+  .back-top {
+    display: block;
+    text-align: center;
+    margin: 28px auto 0 auto;
+    width: fit-content;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body id="top">
+
+<header class="toolbar" aria-label="閱讀設定">
+  <div class="toolbar-inner">
+    <nav class="tool-group" aria-label="章節">
+      <a class="nav-pill" href="#sec-1" style="--sec-c:#1E4335;--sec-dc:#6EC49E;">1</a><a class="nav-pill" href="#sec-2" style="--sec-c:#7C2D36;--sec-dc:#E28A92;">2</a><a class="nav-pill" href="#sec-3" style="--sec-c:#A47E2C;--sec-dc:#E6C775;">3</a><a class="nav-pill" href="#sec-4" style="--sec-c:#2F4F4F;--sec-dc:#88B5B5;">4</a>
+    </nav>
+    <div class="tool-group" role="group" aria-label="語言">
+      <button class="ctrl-btn active" data-set-lang="both">雙語</button>
+      <button class="ctrl-btn" data-set-lang="tw">國語</button>
+      <button class="ctrl-btn" data-set-lang="jp">日語</button>
+    </div>
+    <div class="tool-group" role="group" aria-label="文字大小">
+      <button class="ctrl-btn" data-set-size="sm">小</button>
+      <button class="ctrl-btn active" data-set-size="md">中</button>
+      <button class="ctrl-btn" data-set-size="lg">大</button>
+      <button class="ctrl-btn" data-set-size="xl">特大</button>
+    </div>
+    <button class="ctrl-btn" id="themeBtn" aria-label="深淺色切換">🌙</button>
+  </div>
+  <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+</header>
+
+<main class="container">
+  <div class="hero">
+    <div class="hero-kicker">手機閱讀版｜國語・やさしい日本語</div>
+    <h1>從上帝而來的安慰與平安</h1>
+    <div class="hero-divider"></div>
+    <div class="hero-jp">神さまからの慰めと平和</div>
+    <div class="hero-passage">以賽亞書 40:1-2／路加福音 2章<br>イザヤ書 40章1-2節／ルカによる福音書 2章</div>
+  </div>
+
+  
+    <section class="sermon-section" id="sec-1" style="--sec-c:#1E4335;--sec-dc:#6EC49E;">
+      <div class="sec-header">
+        <span class="sec-badge">1</span>
+        <div class="sec-titles">
+          <h2 class="sec-tw">迎接 2026 年的聖誕節</h2>
+          <div class="sec-jp">2026年のクリスマスを迎えて</div>
+        </div>
+      </div>
+      <div class="cards-list">
+        
+            <article class="card" style="--sec-c:#1E4335;--sec-dc:#6EC49E;">
+              <p class="tw">很感謝上帝，今年我們又可以一起聚在這裡守聖誕禮拜。</p>
+              <p class="jp">今年も、みなさんと一緒にクリスマス礼拝を持てることを感謝します。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#1E4335;--sec-dc:#6EC49E;">
+              <p class="tw">一轉眼，2026年也到了聖誕節呢。</p>
+              <p class="jp">2026年も、気が付けばもうクリスマスですね。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#1E4335;--sec-dc:#6EC49E;">
+              <p class="tw">不知道今年對大家來說，是怎麼樣的一年呢？</p>
+              <p class="jp">今年はみなさんにとって、どのような一年だったでしょうか。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#1E4335;--sec-dc:#6EC49E;">
+              <p class="tw">也許每個人都經歷了高低起伏，有順利平靜的時候，也有像暴風雨一樣不容易的日子。</p>
+              <p class="jp">うれしいこともあれば、つらいことや波が立つようなこともあったかもしれません。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#1E4335;--sec-dc:#6EC49E;">
+              <p class="tw">或許有些人現在正走在一段很辛苦的路裡。</p>
+              <p class="jp">今もまさに、いろいろな大変さの中にいる方もいらっしゃるかもしれません。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#1E4335;--sec-dc:#6EC49E;">
+              <p class="tw">也可能有些人已經連續好幾年，一直在面對很不容易的狀況。</p>
+              <p class="jp">また、もう何年も大変な日々が続いている方もいらっしゃるかもしれません。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#1E4335;--sec-dc:#6EC49E;">
+              <p class="tw">今天天氣還滿溫暖的，不過聽說明天開始又要變冷了。</p>
+              <p class="jp">今日は少し暖かいですが、明日からまた寒くなるようです。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#1E4335;--sec-dc:#6EC49E;">
+              <p class="tw">天氣這麼不穩定，身體比較容易不舒服的朋友，可能也很難完全放心。</p>
+              <p class="jp">天気が不安定だと、体調に不安がある方はなかなか安心できませんよね。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#1E4335;--sec-dc:#6EC49E;">
+              <p class="tw">即便如此，我們還是很感謝上帝一直保守我們到今天，讓我們能平安來到這裡。</p>
+              <p class="jp">それでも、ここまで守ってくださった神さまに感謝しながら、今日ここに来られたことを喜びたいですね。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#1E4335;--sec-dc:#6EC49E;">
+              <p class="tw">希望大家今天都能一起，好好享受這段溫暖的聖誕時光。</p>
+              <p class="jp">このクリスマスの時間を、みなさんとご一緒に心から味わえたらうれしいです。</p>
+            </article>
+            
+      </div>
+    </section>
+    
+    <section class="sermon-section" id="sec-2" style="--sec-c:#7C2D36;--sec-dc:#E28A92;">
+      <div class="sec-header">
+        <span class="sec-badge">2</span>
+        <div class="sec-titles">
+          <h2 class="sec-tw">韓德爾《彌賽亞》與上帝的安慰</h2>
+          <div class="sec-jp">ヘンデル『メサイア』と神さまの慰め</div>
+        </div>
+      </div>
+      <div class="cards-list">
+        
+            <article class="card" style="--sec-c:#7C2D36;--sec-dc:#E28A92;">
+              <p class="tw">每到這個季節，很常演出的一首古典音樂作品，就是韓德爾的《彌賽亞》。</p>
+              <p class="jp">この季節になるとよく演奏されるクラシック音楽に、ヘンデルの『メサイア』があります。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#7C2D36;--sec-dc:#E28A92;">
+              <p class="tw">前幾天台中好像也有演出，不知道在座有沒有人去看過呢？</p>
+              <p class="jp">先日、台中でも公演があったようですが、見に行かれた方はいらっしゃいますか。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#7C2D36;--sec-dc:#E28A92;">
+              <p class="tw">「彌賽亞」這個詞，在希伯來文裡的意思是「受膏者」，也就是頭上被倒上油的人。</p>
+              <p class="jp">「メサイア」とは、古代のヘブライ語で「油を注がれた人」という意味です。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#7C2D36;--sec-dc:#E28A92;">
+              <p class="tw">在舊約聖經的時代，以色列人有個習慣：只要是上帝特別揀選、要當王的人，就會在他的頭上倒油，代表他是特別的。</p>
+              <p class="jp">昔のイスラエルでは、神さまに特別に選ばれた王さまなどの頭に油を注ぐ習慣がありました。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#7C2D36;--sec-dc:#E28A92;">
+              <p class="tw">聖經裡其實有好幾位「受膏者」，不過在基督教的傳統裡，這個詞幾乎都是特別用來指耶穌的。</p>
+              <p class="jp">聖書には何人かの「油を注がれた人」が出てきますが、キリスト教では特にイエスさまを指すことがほとんどです。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#7C2D36;--sec-dc:#E28A92;">
+              <p class="tw">韓德爾的《彌賽亞》，就是直接用聖經的話語當作歌詞，來唱出耶穌的故事。</p>
+              <p class="jp">『メサイア』は、聖書のことばを歌詞に使って、イエスさまのことを歌った作品です。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#7C2D36;--sec-dc:#E28A92;">
+              <p class="tw">裡面最有名的曲子，大家一定都聽過，就是《哈利路亞大合唱》；「哈利路亞」的意思就是「讚美上帝」。</p>
+              <p class="jp">一番有名なのは「ハレルヤ・コーラス」で、「ハレルヤ」は「神さまをほめたたえよう」という意味です。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#7C2D36;--sec-dc:#E28A92;">
+              <p class="tw">《彌賽亞》整部作品總共有53首曲子，不過聽過其他曲子的人，可能就沒那麼多了。</p>
+              <p class="jp">『メサイア』は全部で53曲もありますが、ハレルヤ以外の曲を聴いたことがある人はあまり多くないかもしれません。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#7C2D36;--sec-dc:#E28A92;">
+              <p class="tw">其實這部作品的第一首歌，一開口唱的經文就是：「你們要安慰，安慰我的百姓。」</p>
+              <p class="jp">実はその1曲目で最初に歌われるのは、「慰めよ、慰めよ、わたしの民を」という聖書のことばです。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#7C2D36;--sec-dc:#E28A92;">
+              <p class="tw">這句話，是從舊約聖經的《以賽亞書》來的。</p>
+              <p class="jp">旧約聖書の中にある「イザヤ書」から取られたことばです。</p>
+            </article>
+            
+            <article class="card scripture">
+              <div class="scripture-tag">聖經經文 / 聖書</div>
+              <p class="tw">以賽亞書 40:1-2：「你們的神說：你們要安慰，安慰我的百姓。要對耶路撒冷說安慰的話，又向他宣告說，他爭戰的日子已滿了；他的罪孽赦免了；他為自己的一切罪，從耶和華手中加倍受罰。」</p>
+              <p class="jp">イザヤ書 40章1-2節（抜粋）：「慰めよ、慰めよ、わたしの民を。あなたがたの神は仰せられる。エルサレムに優しく語りかけよ。その苦しみは終わり、その罪は償われている。そのすべての罪に代えて、二倍のものを主の手から受けている。」</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#7C2D36;--sec-dc:#E28A92;">
+              <p class="tw">聖誕節，就是紀念耶穌降生在這個世界的日子。</p>
+              <p class="jp">クリスマスは、イエスさまがこの世界にお生まれになったことを記念する日です。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#7C2D36;--sec-dc:#E28A92;">
+              <p class="tw">上帝差派耶穌來到我們中間，這本身就是上帝給我們最大的安慰。</p>
+              <p class="jp">イエスさまが来られたことは、神さまからの「慰め」そのものでした。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#7C2D36;--sec-dc:#E28A92;">
+              <p class="tw">在這裡，我們可以特別記住一件事：其實安慰有兩種。</p>
+              <p class="jp">ここで、「慰め」には二種類あることを覚えておきたいですね。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#7C2D36;--sec-dc:#E28A92;">
+              <p class="tw">一種是從人來的安慰，另一種是從上帝來的安慰。</p>
+              <p class="jp">一つ目は「人からの慰め」、二つ目は「神さまからの慰め」です。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#7C2D36;--sec-dc:#E28A92;">
+              <p class="tw">從人來的安慰，有時候我們是出於好意，說出來的話卻不小心踩到對方的痛處。</p>
+              <p class="jp">人からの慰めは、良かれと思って言ったことばが、思いがけず相手を傷つけてしまうこともあります。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#7C2D36;--sec-dc:#E28A92;">
+              <p class="tw">就算是很熟的朋友，有時反而會弄巧成拙；而且當下聽了好像好一點，效果往往也只是暫時的。</p>
+              <p class="jp">親しい間柄でも逆効果になったり、その時は楽になっても長続きしなかったりします。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#7C2D36;--sec-dc:#E28A92;">
+              <p class="tw">但是，從上帝來的安慰就不太一樣了。</p>
+              <p class="jp">けれど、神さまからの慰めは少し違います。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#7C2D36;--sec-dc:#E28A92;">
+              <p class="tw">因為上帝比任何人都更了解我們每一個人。</p>
+              <p class="jp">神さまは私たち一人一人のことを、だれよりもよく知っておられます。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#7C2D36;--sec-dc:#E28A92;">
+              <p class="tw">甚至在我們還沒察覺的時候，祂就用我們想不到的方式，安慰我們、醫治我們。</p>
+              <p class="jp">私たちが気付かないうちに、不思議なやり方で心を慰め、癒してくださるお方です。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#7C2D36;--sec-dc:#E28A92;">
+              <p class="tw">也許沒有人跟你說什麼大道理，但心裡卻莫名地覺得被安慰、被托住了。</p>
+              <p class="jp">人のことばをかけられたわけではないのに、不思議と心が軽くなった。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#7C2D36;--sec-dc:#E28A92;">
+              <p class="tw">我想在座可能也有人經歷過這種感覺。聖誕節，就是紀念上帝把這樣的安慰，白白送給這個世界的日子。</p>
+              <p class="jp">そんな経験がある方もいらっしゃるのではないでしょうか。クリスマスは、その神さまの慰めが世界に贈られたことを記念する日です。</p>
+            </article>
+            
+      </div>
+    </section>
+    
+    <section class="sermon-section" id="sec-3" style="--sec-c:#A47E2C;--sec-dc:#E6C775;">
+      <div class="sec-header">
+        <span class="sec-badge">3</span>
+        <div class="sec-titles">
+          <h2 class="sec-tw">最先聽見好消息的，是牧羊人</h2>
+          <div class="sec-jp">最初に知らされたのは、羊飼いたちだった</div>
+        </div>
+      </div>
+      <div class="cards-list">
+        
+            <article class="card" style="--sec-c:#A47E2C;--sec-dc:#E6C775;">
+              <p class="tw">今天我們讀的經文，是在新約聖書裡的《路加福音》。</p>
+              <p class="jp">今日お読みしたのは、新約聖書の中にある「ルカの福音書」です。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#A47E2C;--sec-dc:#E6C775;">
+              <p class="tw">聖經可以分成兩大部分：記錄耶穌降生以前的是「舊約聖經」，記錄耶穌降生以後的是「新約聖經」。</p>
+              <p class="jp">聖書は大きく二つに分かれていて、イエスさまが生まれる前を記した「旧約聖書」と、生まれた後を記した「新約聖書」があります。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#A47E2C;--sec-dc:#E6C775;">
+              <p class="tw">在舊約聖經裡早就寫著一個應許：有一天，上帝所揀選的那一位會來到這個世界。</p>
+              <p class="jp">旧約聖書には、「やがて神さまに選ばれたお方がこの世界に来られる」という約束が書かれています。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#A47E2C;--sec-dc:#E6C775;">
+              <p class="tw">聖經裡把這種上帝預先說出來的應許，稱為「預言」。</p>
+              <p class="jp">聖書では、このように前もって語られた神さまの約束を「預言」と呼びます。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#A47E2C;--sec-dc:#E6C775;">
+              <p class="tw">今天讀的《路加福音》，正是這個預言實現的時刻，也是世界上第一個聖誕節的記錄。</p>
+              <p class="jp">今日読んだルカの福音書は、まさにその約束がかなえられた、世界で最初のクリスマスの記録です。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#A47E2C;--sec-dc:#E6C775;">
+              <p class="tw">那一天，上帝的使者「天使」出現，把耶穌降生的消息告訴了牧羊人。</p>
+              <p class="jp">そこで、神さまの使いである「天使」が現れ、羊飼いたちにイエスさまの誕生を知らせます。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#A47E2C;--sec-dc:#E6C775;">
+              <p class="tw">在那個年代，牧羊人是一種很辛苦、也很容易被人看輕的工作。</p>
+              <p class="jp">当時の社会で、羊飼いはだれからも見向きもされないような厳しい仕事でした。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#A47E2C;--sec-dc:#E6C775;">
+              <p class="tw">這份工作又危險、又容易弄髒、時間也不自由，甚至連當時很重要的宗教聚會都不能參加。</p>
+              <p class="jp">危険で汚れやすく、時間も自由にならないうえ、当時の大切な宗教の集まりにも参加できない立場に置かれていました。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#A47E2C;--sec-dc:#E6C775;">
+              <p class="tw">可是，耶穌降生的消息，最先通知的不是羅馬皇帝，也不是當時的王或聖殿裡的高級祭司，反而是這些在社會邊緣的牧羊人。</p>
+              <p class="jp">それなのに、イエスさまの誕生は、ローマの皇帝でも王さまでも、エルサレム神殿の偉い指導者（祭司長）でもなく、羊飼いたちに最初に伝えられました。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#A47E2C;--sec-dc:#E6C775;">
+              <p class="tw">天使說，耶穌的降生，是關乎所有人的大好消息。</p>
+              <p class="jp">天使たちは「イエスさまの誕生は、すべての人への良い知らせです」と語りました。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#A47E2C;--sec-dc:#E6C775;">
+              <p class="tw">正因為最先告訴了最弱勢的牧羊人，才更讓人真實地感受到：這真的是給每一個人的好消息啊。</p>
+              <p class="jp">一番弱い立場にいた羊飼いたちに最初に知らされたことこそ、これが本当に「すべての人のため」の知らせだというしるしではないでしょうか。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#A47E2C;--sec-dc:#E6C775;">
+              <p class="tw">聖經告訴我們，耶穌是一位「救主」，祂來是要把我們從「罪」裡拯救出來。</p>
+              <p class="jp">聖書は、イエスさまを私たちを「罪」から救う「救い主」だと伝えています。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#A47E2C;--sec-dc:#E6C775;">
+              <p class="tw">這裡說的「罪」，並不只是指犯法做壞事。</p>
+              <p class="jp">ここで言う「罪」とは、法律違反のことだけではありません。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#A47E2C;--sec-dc:#E6C775;">
+              <p class="tw">它指的是我們心裡的狀態：不願意承認創造世界的真神，總希望自己比別人強、永遠當第一。</p>
+              <p class="jp">この世界を作った神さまを認めようとしない心や、「自分が一番になりたい」と思う心の性質のことです。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#A47E2C;--sec-dc:#E6C775;">
+              <p class="tw">因為心裡有這種狀態，我們就跟原本賜給我們生命的上帝斷了線，離我們原本該有的樣子越來越遠。</p>
+              <p class="jp">この「罪」があるせいで、私たちは命を与えてくださった神さまと本来つながって生きる姿から離れてしまっています。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#A47E2C;--sec-dc:#E6C775;">
+              <p class="tw">而且，單靠我們自己的努力，其實沒有辦法從這樣的狀態裡掙脫出來。</p>
+              <p class="jp">そして悲しいことに、人の努力だけでは、この状態から抜け出すことができません。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#A47E2C;--sec-dc:#E6C775;">
+              <p class="tw">就是因為這樣，耶穌才會來到這個世界，甚至走上十字架，為我們的罪捨去自己的生命。</p>
+              <p class="jp">だからこそ、私たちを助け出すためにイエスさまがこの世界に来て、十字架で命を差し出してくださいました。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#A47E2C;--sec-dc:#E6C775;">
+              <p class="tw">只要你願意相信，耶穌是為了我的罪來到世上、在十字架上為我死，每一個人都可以得到赦免，得到真正的自由。</p>
+              <p class="jp">イエスさまが自分のために来て十字架で死なれたと信じるとき、だれでも罪を赦され、解き放たれます。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#A47E2C;--sec-dc:#E6C775;">
+              <p class="tw">不是只有特別優秀的人才可以，而是每一個人都可以。這就是為什麼，聖誕節是給所有人的大好消息。</p>
+              <p class="jp">特別な人だけではありません。だれでもです。だからクリスマスは、すべての人への良い知らせなのです。</p>
+            </article>
+            
+      </div>
+    </section>
+    
+    <section class="sermon-section" id="sec-4" style="--sec-c:#2F4F4F;--sec-dc:#88B5B5;">
+      <div class="sec-header">
+        <span class="sec-badge">4</span>
+        <div class="sec-titles">
+          <h2 class="sec-tw">打開心門，迎接救主耶穌</h2>
+          <div class="sec-jp">心の扉を開けて、救い主をお迎えする</div>
+        </div>
+      </div>
+      <div class="cards-list">
+        
+            <article class="card" style="--sec-c:#2F4F4F;--sec-dc:#88B5B5;">
+              <p class="tw">我們之間之所以會有爭吵、有背叛，其實也都是因為罪讓這個世界歪曲了。</p>
+              <p class="jp">私たちの間に争いや裏切りが起きてしまうのも、この「罪」による心のゆがみがあるからです。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#2F4F4F;--sec-dc:#88B5B5;">
+              <p class="tw">每次打開新聞，看到一件又一件讓人難過的事，我們常會覺得，單靠人的力量真的好無力。</p>
+              <p class="jp">ニュースを見るたびに、人の力だけではどうにもならない現実に、無力さを感じることがあります。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#2F4F4F;--sec-dc:#88B5B5;">
+              <p class="tw">不過聖經應許我們，耶穌會把我們從罪裡救出來，有一天，祂也要帶來一個沒有罪、充滿平安的新世界。</p>
+              <p class="jp">けれども聖書は、イエスさまがやがて罪のない世界をもたらし、本当の平和と慰めを与えてくださると約束しています。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#2F4F4F;--sec-dc:#88B5B5;">
+              <p class="tw">大約兩百年前的1816年，在德國的一個小鎮上，有一位年輕的神父寫下了一首短短的詩。</p>
+              <p class="jp">今からおよそ200年前の1816年、ドイツの小さな町で、ひとりの若い神父が短い詩を書きました。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#2F4F4F;--sec-dc:#88B5B5;">
+              <p class="tw">當時因為拿破崙戰爭，整個城鎮變得破敗不堪，大家都活在貧窮和痛苦之中。</p>
+              <p class="jp">ナポレオン戦争のあとで町は傷つき、人々は貧しさと苦しみの中にありました。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#2F4F4F;--sec-dc:#88B5B5;">
+              <p class="tw">這位神父名叫約瑟夫・莫爾。兩年後，另一位叫法蘭茲・格魯伯的人為這首詩譜了曲，在那年的聖誕禮拜上唱了出來。</p>
+              <p class="jp">その神父の名前はジョゼフ・モールです。二年後にフランツ・グルーバーという人が曲を付け、クリスマス礼拝で歌われました。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#2F4F4F;--sec-dc:#88B5B5;">
+              <p class="tw">這首歌，就是今天全世界都在傳唱的《平安夜》。</p>
+              <p class="jp">その歌こそ、今でも世界中で歌われている「きよしこのよる」です。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#2F4F4F;--sec-dc:#88B5B5;">
+              <p class="tw">莫爾所渴望的，並不是靠著人——像是當時被當作英雄的拿破崙——帶來的和平。</p>
+              <p class="jp">モールが求めたのは、当時の英雄と言われたナポレオンがもたらす「人の力による平和」ではありませんでした。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#2F4F4F;--sec-dc:#88B5B5;">
+              <p class="tw">因為戰爭並沒有帶來和平，反而只留下了深深的傷痕與荒涼。</p>
+              <p class="jp">戦争は平和どころか、深い傷と荒廃だけを残したからです。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#2F4F4F;--sec-dc:#88B5B5;">
+              <p class="tw">他真正渴望的，是由在這一天降生的耶穌所帶來的安慰、平安與醫治。</p>
+              <p class="jp">モールが本当に求めたのは、この日お生まれになったイエスさまがもたらす、本物の平和と慰めと癒しでした。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#2F4F4F;--sec-dc:#88B5B5;">
+              <p class="tw">今天來到這裡的我們，在日常的生活中，是不是也正需要這樣的安慰、醫治與平安呢？</p>
+              <p class="jp">今日ここに来ている私たちも、毎日の中で慰めや癒し、心の平和を必要としていないでしょうか。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#2F4F4F;--sec-dc:#88B5B5;">
+              <p class="tw">也許你正因為人際關係覺得失望、受傷，每天煩惱著找不到出口。</p>
+              <p class="jp">人間関係で傷ついたり、答えが見つからず悩んだりしている方もいるかもしれません。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#2F4F4F;--sec-dc:#88B5B5;">
+              <p class="tw">靠人的方法也許找不到答案，但耶穌正是為了釋放我們、醫治我們因罪所受的傷而來的。</p>
+              <p class="jp">人の力だけでは答えが見つからないこともありますが、イエスさまは私たちの傷を解き放つために来てくださいました。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#2F4F4F;--sec-dc:#88B5B5;">
+              <p class="tw">上帝很想把安慰、平安和醫治送給我們，所以祂把耶穌當作最棒的聖誕禮物，送給了這個世界。</p>
+              <p class="jp">神さまは、最高のクリスマスプレゼントとして、イエスさまをこの世界に贈ってくださいました。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#2F4F4F;--sec-dc:#88B5B5;">
+              <p class="tw">當我們相信這是為我預備的，願意把耶穌迎接到心裡時，我們就能回到跟上帝原本的關係，即使在並不完美的世界裡，也不會失去盼望。</p>
+              <p class="jp">イエスさまを自分の救い主として受け入れるとき、私たちは神さまとの本来の関係に戻り、希望を失わずに歩むことができます。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#2F4F4F;--sec-dc:#88B5B5;">
+              <p class="tw">如果你還沒有把耶穌迎接到心裡，今天這個聖誕節，真的很鼓勵你來認識祂、迎接祂。</p>
+              <p class="jp">もし、まだイエスさまを心にお迎えしていない方がいらっしゃいましたら、このクリスマスにぜひお迎えしてみませんか。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#2F4F4F;--sec-dc:#88B5B5;">
+              <p class="tw">有一幅很有名、描繪耶穌的畫，叫做《世界之光》。</p>
+              <p class="jp">「世の光」という、イエスさまを描いた有名な絵があります。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#2F4F4F;--sec-dc:#88B5B5;">
+              <p class="tw">畫裡面的耶穌，正站在你心門的外面，安安靜靜地等著你。</p>
+              <p class="jp">その絵の中で、イエスさまは心の扉の外に立って、静かに待っておられます。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#2F4F4F;--sec-dc:#88B5B5;">
+              <p class="tw">可是仔細一看，這扇門的外面並沒有門把；它只能從裡面打開。</p>
+              <p class="jp">けれど、よく見ると、その扉の外側には取っ手がありません。内側から開けるしかないのです。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#2F4F4F;--sec-dc:#88B5B5;">
+              <p class="tw">要不要打開這扇門，決定權就在我們每一個人手中。</p>
+              <p class="jp">扉を開けるかどうかは、私たち一人一人に委ねられています。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#2F4F4F;--sec-dc:#88B5B5;">
+              <p class="tw">就在這個聖誕節，讓我們一起打開心門，迎接我們的救主耶穌吧。</p>
+              <p class="jp">このクリスマス、心の扉を開けて、私たちの救い主イエスさまをお迎えしましょう。</p>
+            </article>
+            
+      </div>
+    </section>
+    
+
+  <div class="slogan-box">
+    <div class="slogan-header">核心信息 / コアメッセージ</div>
+    <div class="slogan-body">
+      <p class="slogan-tw">聖誕節，是領受從上帝而來的安慰、平安與醫治的日子。讓我們打開心門，迎接救主耶穌。</p>
+      <p class="slogan-jp">クリスマスは、神さまからの慰め・平和・癒しを受け取る日です。心の扉を開いて、救い主イエスさまをお迎えしましょう。</p>
+    </div>
+  </div>
+
+  <a class="back-top" href="#top">↑ 回到頂端 / 上にもどる</a>
+</main>
+
+<script>
+(function() {
+  const root = document.documentElement;
+  const bar = document.getElementById('progressBar');
+  const themeBtn = document.getElementById('themeBtn');
+
+  function updateProgress() {
+    const max = root.scrollHeight - window.innerHeight;
+    const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+    bar.style.width = pct + '%';
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+
+  document.querySelectorAll('[data-set-lang]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const val = btn.getAttribute('data-set-lang');
+      root.setAttribute('data-lang', val);
+      document.querySelectorAll('[data-set-lang]').forEach(b => b.classList.toggle('active', b === btn));
+    });
+  });
+
+  document.querySelectorAll('[data-set-size]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const val = btn.getAttribute('data-set-size');
+      root.setAttribute('data-size', val);
+      document.querySelectorAll('[data-set-size]').forEach(b => b.classList.toggle('active', b === btn));
+      updateProgress();
+    });
+  });
+
+  themeBtn.addEventListener('click', () => {
+    const isDark = root.getAttribute('data-theme') === 'dark';
+    root.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    themeBtn.textContent = isDark ? '🌙' : '☀';
+  });
+})();
+</script>
+</body>
+</html>
