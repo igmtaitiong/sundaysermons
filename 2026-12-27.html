@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light" data-lang="both" data-size="md">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>聽見好消息後，我們怎麼回應？｜良い知らせに、どう応えるか</title>
+<style>
+  :root {
+    --bg: #FAFBFD;
+    --surface: #FFFFFF;
+    --toolbar-bg: rgba(250, 251, 253, 0.94);
+    --text-tw: #1A2433;
+    --text-jp: #3A4958;
+    --muted: #52606D;
+    --border: #D9E2EC;
+    --scripture-bg: #FDF6E3;
+    --scripture-border: #DFC684;
+    --amber: #A6721F;
+    --amber-light: #EBD08A;
+    --navy: #1E3A5F;
+    --teal: #2C6270;
+    --slogan-bg: #F3F6FA;
+    --tw-size: 19px;
+    --jp-size: 15.5px;
+    --line-h: 1.66;
+    --sec-title-size: 20px;
+  }
+
+  html[data-theme="dark"] {
+    --bg: #111821;
+    --surface: #1A2430;
+    --toolbar-bg: rgba(17, 24, 33, 0.94);
+    --text-tw: #F2F5F9;
+    --text-jp: #C3CEDB;
+    --muted: #93A3B5;
+    --border: #2C3B4D;
+    --scripture-bg: #262216;
+    --scripture-border: #6E5827;
+    --slogan-bg: #1B2838;
+  }
+
+  html[data-size="sm"] { --tw-size: 16px; --jp-size: 13.5px; --sec-title-size: 18px; }
+  html[data-size="md"] { --tw-size: 19px; --jp-size: 15.5px; --sec-title-size: 20px; }
+  html[data-size="lg"] { --tw-size: 23px; --jp-size: 18.5px; --sec-title-size: 23px; }
+  html[data-size="xl"] { --tw-size: 27px; --jp-size: 21.5px; --sec-title-size: 26px; }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text-tw);
+    font-family: 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei',
+                 'Noto Sans CJK JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', system-ui, sans-serif;
+    letter-spacing: 0.03em;
+    -webkit-font-smoothing: antialiased;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--toolbar-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .toolbar-inner {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .tool-group { display: inline-flex; align-items: center; gap: 4px; }
+  .nav-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffffff;
+    background: var(--sec-c);
+  }
+  html[data-theme="dark"] .nav-pill { background: var(--sec-dc); color: #111821; }
+  .ctrl-btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-tw);
+    border-radius: 6px;
+    padding: 5px 8px;
+    font-size: 12px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    line-height: 1.1;
+  }
+  .ctrl-btn.active { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
+  html[data-theme="dark"] .ctrl-btn.active { background: var(--amber-light); color: #111821; border-color: var(--amber-light); }
+
+  .progress-track { width: 100%; height: 3px; background: transparent; }
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--teal), var(--amber));
+    transition: width 0.08s linear;
+  }
+
+  .container { max-width: 600px; margin: 0 auto; padding: 0 14px 48px 14px; }
+
+  .hero {
+    background: var(--navy);
+    color: #FFFFFF;
+    margin: 0 -14px 20px -14px;
+    padding: 34px 20px 28px 20px;
+    border-top: 5px solid #C59B43;
+    border-bottom: 5px solid var(--teal);
+  }
+  .hero-kicker { font-size: 12.5px; font-weight: 700; letter-spacing: 0.05em; color: var(--amber-light); margin-bottom: 10px; }
+  .hero h1 { margin: 0 0 10px 0; font-size: 28px; line-height: 1.32; font-weight: 700; letter-spacing: 0.02em; color: #FFFFFF; }
+  .hero-divider { width: 56px; height: 3px; background: #5B9AA9; margin: 0 0 10px 0; }
+  .hero-jp { font-size: 17px; font-weight: 700; color: #DCE5EF; margin-bottom: 14px; }
+  .hero-passage { font-size: 14.5px; font-weight: 700; color: var(--amber-light); line-height: 1.55; }
+
+  .sermon-section { scroll-margin-top: 62px; margin-bottom: 28px; }
+  .sec-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+    border-bottom: 2.5px solid var(--sec-c);
+  }
+  html[data-theme="dark"] .sec-header { border-bottom-color: var(--sec-dc); }
+  .sec-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--sec-c);
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  html[data-theme="dark"] .sec-badge { background: var(--sec-dc); color: #111821; }
+  .sec-tw { margin: 0; font-size: var(--sec-title-size); font-weight: 700; line-height: 1.3; color: var(--sec-c); }
+  html[data-theme="dark"] .sec-tw { color: var(--sec-dc); }
+  .sec-jp { font-size: calc(var(--sec-title-size) * 0.72); color: var(--muted); margin-top: 3px; line-height: 1.35; }
+
+  .cards-list { display: flex; flex-direction: column; gap: 12px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-inline-start: 5px solid var(--sec-c);
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+  }
+  html[data-theme="dark"] .card { border-inline-start-color: var(--sec-dc); }
+  .card.scripture {
+    background: var(--scripture-bg);
+    border: 1px solid var(--scripture-border);
+    border-inline-start: 5px solid var(--amber);
+  }
+  .scripture-tag {
+    display: inline-block;
+    background: var(--amber);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+  }
+  .tw { margin: 0 0 8px 0; font-size: var(--tw-size); font-weight: 700; line-height: var(--line-h); color: var(--text-tw); }
+  .jp { margin: 0; font-size: var(--jp-size); font-weight: 400; line-height: var(--line-h); color: var(--text-jp); }
+
+  html[data-lang="tw"] .jp { display: none; }
+  html[data-lang="tw"] .tw { margin-bottom: 0; }
+  html[data-lang="jp"] .tw { display: none; }
+
+  .slogan-box {
+    margin-top: 24px;
+    border: 1.5px solid var(--navy);
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--slogan-bg);
+  }
+  html[data-theme="dark"] .slogan-box { border-color: #7EA8D8; }
+  .slogan-header { background: var(--navy); color: #FFFFFF; font-size: 13px; font-weight: 700; letter-spacing: 0.04em; padding: 7px 16px; }
+  .slogan-body { padding: 14px 16px; }
+  .slogan-tw { margin: 0 0 8px 0; font-size: var(--tw-size); font-weight: 700; line-height: var(--line-h); color: var(--text-tw); }
+  .slogan-jp { margin: 0; font-size: var(--jp-size); line-height: var(--line-h); color: var(--text-jp); }
+
+  .back-top {
+    display: block;
+    text-align: center;
+    margin: 28px auto 0 auto;
+    width: fit-content;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body id="top">
+
+<header class="toolbar" aria-label="閱讀設定">
+  <div class="toolbar-inner">
+    <nav class="tool-group" aria-label="章節">
+      <a class="nav-pill" href="#sec-1" style="--sec-c:#1E3A5F;--sec-dc:#7EA8D8;">1</a><a class="nav-pill" href="#sec-2" style="--sec-c:#2C6270;--sec-dc:#76B7C7;">2</a><a class="nav-pill" href="#sec-3" style="--sec-c:#A6721F;--sec-dc:#E6BD6A;">3</a><a class="nav-pill" href="#sec-4" style="--sec-c:#3B6B5C;--sec-dc:#7FB9A6;">4</a>
+    </nav>
+    <div class="tool-group" role="group" aria-label="語言">
+      <button class="ctrl-btn active" data-set-lang="both">雙語</button>
+      <button class="ctrl-btn" data-set-lang="tw">國語</button>
+      <button class="ctrl-btn" data-set-lang="jp">日語</button>
+    </div>
+    <div class="tool-group" role="group" aria-label="文字大小">
+      <button class="ctrl-btn" data-set-size="sm">小</button>
+      <button class="ctrl-btn active" data-set-size="md">中</button>
+      <button class="ctrl-btn" data-set-size="lg">大</button>
+      <button class="ctrl-btn" data-set-size="xl">特大</button>
+    </div>
+    <button class="ctrl-btn" id="themeBtn" aria-label="深淺色切換">🌙</button>
+  </div>
+  <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+</header>
+
+<main class="container">
+  <div class="hero">
+    <div class="hero-kicker">手機閱讀版｜國語・やさしい日本語</div>
+    <h1>聽見好消息後，我們怎麼回應？</h1>
+    <div class="hero-divider"></div>
+    <div class="hero-jp">良い知らせに、どう応えるか</div>
+    <div class="hero-passage">路加福音 2:15-20<br>ルカによる福音書 2章15-20節</div>
+  </div>
+
+  
+    <section class="sermon-section" id="sec-1" style="--sec-c:#1E3A5F;--sec-dc:#7EA8D8;">
+      <div class="sec-header">
+        <span class="sec-badge">1</span>
+        <div class="sec-titles">
+          <h2 class="sec-tw">聖誕故事《巴布什卡》</h2>
+          <div class="sec-jp">クリスマス童話『バブーシカ』</div>
+        </div>
+      </div>
+      <div class="cards-list">
+        
+            <article class="card" style="--sec-c:#1E3A5F;--sec-dc:#7EA8D8;">
+              <p class="tw">跟聖誕節有關的童話故事，在世界各地有非常多。</p>
+              <p class="jp">クリスマスに関係する童話は、世界中にたくさんあります。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#1E3A5F;--sec-dc:#7EA8D8;">
+              <p class="tw">今天想和大家一起分享其中一個故事。</p>
+              <p class="jp">今日はその中から、一つのお話をみなさんと分かち合いたいと思います。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#1E3A5F;--sec-dc:#7EA8D8;">
+              <p class="tw">有一位叫阿德萊德・斯基爾的童話作家，寫了一個關於一位老奶奶「巴布什卡（Babouscka）」的故事。</p>
+              <p class="jp">アデレード・スキールという童話作家が、「バブーシカ（Babouscka）」というおばあさんのお話を書きました。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#1E3A5F;--sec-dc:#7EA8D8;">
+              <p class="tw">不知道大家以前有沒有聽過，或是讀過這個故事呢？</p>
+              <p class="jp">聞いたことや、読んだことがある方はいらっしゃいますか。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#1E3A5F;--sec-dc:#7EA8D8;">
+              <p class="tw">巴布什卡一個人住在俄羅斯鄉間的一間小屋裡。</p>
+              <p class="jp">バブーシカは、ロシアの田舎の静かな場所で、一人で暮らしていました。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#1E3A5F;--sec-dc:#7EA8D8;">
+              <p class="tw">有一天，她正在打掃小屋的時候，遠遠來了一群研究星星的博士。</p>
+              <p class="jp">ある日、彼女が小屋の掃除をしていると、遠くから「博士たち」（星を研究する学者の一団）がやってきます。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#1E3A5F;--sec-dc:#7EA8D8;">
+              <p class="tw">他們帶著黃金、乳香和沒藥，這些都是獻給君王的珍貴禮物。</p>
+              <p class="jp">彼らは、王さまへの特別な贈り物である「黄金・乳香・没薬」を持っていました。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#1E3A5F;--sec-dc:#7EA8D8;">
+              <p class="tw">原來，他們看見了宣告耶穌降生的那顆星，正在去見耶穌的路上。</p>
+              <p class="jp">博士たちは、イエスさまの誕生を知らせる星を見て、イエスさまに会いに行く途中だったのです。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#1E3A5F;--sec-dc:#7EA8D8;">
+              <p class="tw">可是走到一半，天空雲層變厚，星星不見了，讓他們非常傷腦筋。</p>
+              <p class="jp">ところが途中で雲が多くなり、星が見えなくなって困っていました。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#1E3A5F;--sec-dc:#7EA8D8;">
+              <p class="tw">於是他們請巴布什卡帶路，並邀請她說：「王已經誕生了，跟我們一起去見耶穌吧。」</p>
+              <p class="jp">そこで彼らはバブーシカに、「道案内をして、一緒にイエスさまに会いに行こう」と声をかけます。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#1E3A5F;--sec-dc:#7EA8D8;">
+              <p class="tw">但是，巴布什卡拒絕了他們的邀請。</p>
+              <p class="jp">けれど、バブーシカはその誘いを断ってしまいました。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#1E3A5F;--sec-dc:#7EA8D8;">
+              <p class="tw">她拒絕的理由有三個。第一，「外面又黑又冷」。</p>
+              <p class="jp">断った理由は三つありました。1つ目は「外が暗くて寒いから」。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#1E3A5F;--sec-dc:#7EA8D8;">
+              <p class="tw">第二，「家裡暖烘烘的，很舒服」。第三，「她還想把家裡打掃乾淨」。</p>
+              <p class="jp">2つ目は「家の中が暖かくて居心地がいいから」。3つ目は「家の掃除をしたかったから」です。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#1E3A5F;--sec-dc:#7EA8D8;">
+              <p class="tw">她對博士說：「也許明天我會去吧。」可是博士們沒有等她。</p>
+              <p class="jp">「明日になったら行くかもしれない」と彼女は言いましたが、博士たちは待ちませんでした。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#1E3A5F;--sec-dc:#7EA8D8;">
+              <p class="tw">隔天一早，大雪把博士們的腳印都蓋住了，他們已經不知去向了。</p>
+              <p class="jp">翌朝になると、積もった雪が博士たちの足跡を消し去っていて、もうどこへ行ったかも分かりません。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#1E3A5F;--sec-dc:#7EA8D8;">
+              <p class="tw">博士離開之後，巴布什卡想起自己總是一個人、沒有人愛她，心裡非常後悔，覺得當初應該一起去的。</p>
+              <p class="jp">一人残されたバブーシカは、自分の寂しさや孤独を思い出し、「一緒に行っておけばよかった」と深く後悔しました。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#1E3A5F;--sec-dc:#7EA8D8;">
+              <p class="tw">過了一陣子，她鎖上小屋的門，用全部的積蓄買了糖果，踏上尋找耶穌的旅程。</p>
+              <p class="jp">しばらくして彼女は、小屋に鍵をかけ、全財産でお菓子を買ってイエスさまを探す旅に出ます。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#1E3A5F;--sec-dc:#7EA8D8;">
+              <p class="tw">她每到一戶有小嬰兒的家，就會探頭看看是不是那一位，可是找來找去，始終找不到耶穌。</p>
+              <p class="jp">赤ちゃんがいる家を見つけては顔をのぞき込みましたが、いくら探してもイエスさまには出会えませんでした。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#1E3A5F;--sec-dc:#7EA8D8;">
+              <p class="tw">「當初的那一個決定，改變了一切。」寫下這個故事的作者，也許想透過這個讓人有點難過的故事，提醒我們這件事。</p>
+              <p class="jp">「あの時の決断が、すべてを変えた」。作者は、そんな切ないメッセージをこの物語に込めたのかもしれません。</p>
+            </article>
+            
+      </div>
+    </section>
+    
+    <section class="sermon-section" id="sec-2" style="--sec-c:#2C6270;--sec-dc:#76B7C7;">
+      <div class="sec-header">
+        <span class="sec-badge">2</span>
+        <div class="sec-titles">
+          <h2 class="sec-tw">聽見好消息的牧羊人</h2>
+          <div class="sec-jp">良い知らせを聞いた羊飼いたち</div>
+        </div>
+      </div>
+      <div class="cards-list">
+        
+            <article class="card" style="--sec-c:#2C6270;--sec-dc:#76B7C7;">
+              <p class="tw">今天我們讀的聖經經文，說的是一群聽見好消息後，立刻做出回應的人——就是牧羊人。</p>
+              <p class="jp">今日お読みした聖書箇所には、良い知らせを聞いてすぐに行動した人たちが登場します。羊飼いたちです。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#2C6270;--sec-dc:#76B7C7;">
+              <p class="tw">今年聖誕節期間，我們已經好幾次讀到天使把耶穌降生的消息告訴牧羊人的這段經文。</p>
+              <p class="jp">今年のクリスマスでは、天使（神さまの使い）が羊飼いたちにイエスさまの誕生を知らせる箇所を何度か開きましたね。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#2C6270;--sec-dc:#76B7C7;">
+              <p class="tw">在當時的社會裡，大家認為牧羊人是離上帝最遠的人。</p>
+              <p class="jp">当時の社会では、羊飼いは「神さまから一番遠い人たち」と思われていました。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#2C6270;--sec-dc:#76B7C7;">
+              <p class="tw">因為照顧要獻給聖殿的羊很容易弄髒，他們常被當成不潔淨的人，被社會排擠。</p>
+              <p class="jp">神殿にささげる羊の世話をする仕事は汚れやすいと見なされ、社会の片隅にのけ者にされていたのです。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#2C6270;--sec-dc:#76B7C7;">
+              <p class="tw">可是，世界上第一個聖誕節的消息，竟然最先傳給了這樣的牧羊人。</p>
+              <p class="jp">それなのに、世界で最初のクリスマスの知らせが、まずそんな羊飼いたちに届けられました。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#2C6270;--sec-dc:#76B7C7;">
+              <p class="tw">這讓我們看見，耶穌降生這個好消息，真的是為了每一個人的。</p>
+              <p class="jp">このことは、イエスさまの誕生が「本当の意味ですべての人のための良い知らせ」だということを示しています。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#2C6270;--sec-dc:#76B7C7;">
+              <p class="tw">沒有任何一個人被排除在這個好消息之外。</p>
+              <p class="jp">この素晴らしい知らせから漏れている人は、だれ一人いません。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#2C6270;--sec-dc:#76B7C7;">
+              <p class="tw">接下來，我們一起來看看，牧羊人在聽見天使的好消息之後，做了哪三件事。</p>
+              <p class="jp">ここからは、天使の知らせを聞いたあとの羊飼いたちの三つの行動を一緒に見ていきましょう。</p>
+            </article>
+            
+      </div>
+    </section>
+    
+    <section class="sermon-section" id="sec-3" style="--sec-c:#A6721F;--sec-dc:#E6BD6A;">
+      <div class="sec-header">
+        <span class="sec-badge">3</span>
+        <div class="sec-titles">
+          <h2 class="sec-tw">牧羊人的三個回應</h2>
+          <div class="sec-jp">羊飼いたちの三つの応答</div>
+        </div>
+      </div>
+      <div class="cards-list">
+        
+            <article class="card" style="--sec-c:#A6721F;--sec-dc:#E6BD6A;">
+              <p class="tw">第一點，牧羊人單純地相信了天使所說的話。</p>
+              <p class="jp">1つ目。羊飼いたちは、語られたことをまっすぐに信じました。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#A6721F;--sec-dc:#E6BD6A;">
+              <p class="tw">他們經歷了從未有過的「主的榮光」照亮四周，聽見天使親自向他們宣告。</p>
+              <p class="jp">それまで経験したことのない「主の栄光」（神さまのまばゆい光）に照らされ、天使の言葉を聞いたのです。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#A6721F;--sec-dc:#E6BD6A;">
+              <p class="tw">那一定是一場強烈到把所有懷疑都吹散的經歷吧。</p>
+              <p class="jp">それは、すべての疑いを吹き飛ばすような出来事だったのではないでしょうか。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#A6721F;--sec-dc:#E6BD6A;">
+              <p class="tw">「今天，救主在伯利恆這座城降生了。」他們完全相信這是真的。</p>
+              <p class="jp">「今日、救い主がベツレヘムという町でお生まれになった」。羊飼いたちは、その約束を本当のことだと信じました。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#A6721F;--sec-dc:#E6BD6A;">
+              <p class="tw">第二點，牧羊人「急忙」趕去見耶穌。</p>
+              <p class="jp">2つ目。羊飼いたちは、イエスさまに「急いで」会いに行きました。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#A6721F;--sec-dc:#E6BD6A;">
+              <p class="tw">聖經裡「急忙」這個詞，其實也帶著一種「熱切」的意思。</p>
+              <p class="jp">聖書の「急いで」ということばには、「熱心に」という気持ちも込められているそうです。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#A6721F;--sec-dc:#E6BD6A;">
+              <p class="tw">跟巴布什卡挨家挨戶找卻找不到完全相反，牧羊人一家一家找，最後真的找到了耶穌。</p>
+              <p class="jp">バブーシカのように何軒回っても見つけられなかったのとは正反対で、羊飼いたちはイエスさまを確かに見つけ出しました。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#A6721F;--sec-dc:#E6BD6A;">
+              <p class="tw">第三點，牧羊人把自己領受的好消息，分享給身邊的人。</p>
+              <p class="jp">3つ目。羊飼いたちは、自分が受けた良い知らせを周りの人たちと分かち合いました。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#A6721F;--sec-dc:#E6BD6A;">
+              <p class="tw">他們親眼看見天使說的都是真的，就開心地告訴大家：「上帝竟然也把這麼棒的事告訴了我們牧羊人！」</p>
+              <p class="jp">天使から聞いたことが本当だったと確かめた彼らは、「神さまが私たちにも知らせてくださった」と喜んで話したのです。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#A6721F;--sec-dc:#E6BD6A;">
+              <p class="tw">我想在馬槽邊的約瑟和馬利亞，聽見牧羊人的話時，心裡一定也在驚嘆上帝的作為多麼奇妙。</p>
+              <p class="jp">馬小屋にいたヨセフとマリヤ（イエスさまの父と母）も、その話を聞いて神さまの不思議さを深く思ったことでしょう。</p>
+            </article>
+            
+      </div>
+    </section>
+    
+    <section class="sermon-section" id="sec-4" style="--sec-c:#3B6B5C;--sec-dc:#7FB9A6;">
+      <div class="sec-header">
+        <span class="sec-badge">4</span>
+        <div class="sec-titles">
+          <h2 class="sec-tw">今天就回應，新的一年繼續分享</h2>
+          <div class="sec-jp">今日、応答し、新しい一年も分かち合う</div>
+        </div>
+      </div>
+      <div class="cards-list">
+        
+            <article class="card" style="--sec-c:#3B6B5C;--sec-dc:#7FB9A6;">
+              <p class="tw">巴布什卡找了理由拒絕邀請，結果後來一直帶著遺憾生活。</p>
+              <p class="jp">バブーシカは理由をつけて誘いを断ってしまったため、ずっと後悔を抱えて生きるようになってしまいました。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#3B6B5C;--sec-dc:#7FB9A6;">
+              <p class="tw">反觀牧羊人，他們相信好消息、馬上去見耶穌，結果心裡充滿了喜樂。</p>
+              <p class="jp">一方、羊飼いたちは良い知らせを信じて会いに行った結果、深い喜びに満たされました。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#3B6B5C;--sec-dc:#7FB9A6;">
+              <p class="tw">我們再一起來看一次《路加福音》2章20節的話。</p>
+              <p class="jp">ここで、ルカの福音書2章20節のことばをもう一度読んでみましょう。</p>
+            </article>
+            
+            <article class="card scripture">
+              <div class="scripture-tag">聖經經文 / 聖書</div>
+              <p class="tw">路加福音 2:20：「牧羊的人回去了，因所聽見所看見的一切事，正如天使向他們所說的，就歸榮耀與神，讚美他。」</p>
+              <p class="jp">ルカによる福音書 2章20節：「羊飼いたちは、見聞きしたことがすべて天使の話のとおりだったので、神さまをたたえ、喜びながら帰って行った。」</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#3B6B5C;--sec-dc:#7FB9A6;">
+              <p class="tw">當我們相信並領受上帝的話語，憑著這份信心去生活時，就會被耶穌所賜的喜樂充滿。</p>
+              <p class="jp">神さまのことばを信じて受け止めるとき、私たちはイエスさまが与えてくださる喜びに満たされます。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#3B6B5C;--sec-dc:#7FB9A6;">
+              <p class="tw">如果我們總是想著「今天算了，明天再說」，也許就會像巴布什卡一樣，一直留下遺憾。</p>
+              <p class="jp">「今日じゃなくて、また明日」とあと回しにしていると、バブーシカのようにずっと後悔を抱えてしまうかもしれません。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#3B6B5C;--sec-dc:#7FB9A6;">
+              <p class="tw">聖經鼓勵我們像牧羊人一樣，單純地領受、立刻回應，走進充滿喜樂的生活裡。</p>
+              <p class="jp">聖書は、羊飼いたちのように素直にことばを受け止め、応答して、喜んで生きる道へと私たちを招いています。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#3B6B5C;--sec-dc:#7FB9A6;">
+              <p class="tw">其實我們自己，也已經領受了耶穌這份最棒的好消息。</p>
+              <p class="jp">私たちもすでに、イエスさまという素晴らしい良い知らせを受け取っています。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#3B6B5C;--sec-dc:#7FB9A6;">
+              <p class="tw">就像牧羊人一樣，當我們把這份好消息分享出去，喜樂就會越傳越開。</p>
+              <p class="jp">羊飼いたちが分かち合ったように、伝えることで喜びはどんどん広がっていきます。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#3B6B5C;--sec-dc:#7FB9A6;">
+              <p class="tw">說不定在你身邊，就有一個人，只有透過你才有機會認識耶穌。</p>
+              <p class="jp">もしかすると、私たちを通して初めてイエスさまのことを知る人がいるかもしれません。</p>
+            </article>
+            
+            <article class="card" style="--sec-c:#3B6B5C;--sec-dc:#7FB9A6;">
+              <p class="tw">在即將到來的新的一年裡，讓我們繼續珍惜這份機會，把耶穌的好消息分享給身邊的人吧。</p>
+              <p class="jp">もうすぐ始まる新しい一年も、イエスさまの良い知らせを周りの人と分かち合うことを大切にしていきたいですね。</p>
+            </article>
+            
+      </div>
+    </section>
+    
+
+  <div class="slogan-box">
+    <div class="slogan-header">核心信息 / コアメッセージ</div>
+    <div class="slogan-body">
+      <p class="slogan-tw">不要把耶穌的好消息拖到明天；讓我們今天就相信、領受，並在嶄新的一年繼續與身邊的人分享。</p>
+      <p class="slogan-jp">イエスさまの良い知らせを、あと回しにせず信じて受け止め、新しい一年も周りの人と分かち合っていきましょう。</p>
+    </div>
+  </div>
+
+  <a class="back-top" href="#top">↑ 回到頂端 / 上にもどる</a>
+</main>
+
+<script>
+(function() {
+  const root = document.documentElement;
+  const bar = document.getElementById('progressBar');
+  const themeBtn = document.getElementById('themeBtn');
+
+  function updateProgress() {
+    const max = root.scrollHeight - window.innerHeight;
+    const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+    bar.style.width = pct + '%';
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+
+  document.querySelectorAll('[data-set-lang]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const val = btn.getAttribute('data-set-lang');
+      root.setAttribute('data-lang', val);
+      document.querySelectorAll('[data-set-lang]').forEach(b => b.classList.toggle('active', b === btn));
+    });
+  });
+
+  document.querySelectorAll('[data-set-size]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const val = btn.getAttribute('data-set-size');
+      root.setAttribute('data-size', val);
+      document.querySelectorAll('[data-set-size]').forEach(b => b.classList.toggle('active', b === btn));
+      updateProgress();
+    });
+  });
+
+  themeBtn.addEventListener('click', () => {
+    const isDark = root.getAttribute('data-theme') === 'dark';
+    root.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    themeBtn.textContent = isDark ? '🌙' : '☀';
+  });
+})();
+</script>
+</body>
+</html>
