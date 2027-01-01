@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-lang="all" data-size="md" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>顧念所不見的｜見えないものに目を留める</title>
+<style>
+  :root {
+    --bg: #FAFBFD;
+    --card: #FFFFFF;
+    --text: #1A2433;
+    --text-jp: #334354;
+    --text-orig: #5A6876;
+    --orig-bg: #F4F6F9;
+    --orig-border: #D9E2EC;
+    --border: #D9E2EC;
+    --scripture-bg: #FDF6E3;
+    --scripture-border: #DFC684;
+    --scripture-accent: #A6721F;
+    --primary: #1E3A5F;
+    --primary-text: #FFFFFF;
+    --gold: #EBD08A;
+    --toolbar-bg: rgba(250,251,253,0.95);
+    --btn-bg: #EEF2F6;
+    --btn-text: #1E3A5F;
+    --slogan-bg: #F3F6FA;
+    --fs-tw: 1.18rem;
+    --fs-jp: 0.99rem;
+    --fs-orig: 0.87rem;
+  }
+  html[data-theme="dark"] {
+    --bg: #111822;
+    --card: #1A2433;
+    --text: #EEF2F6;
+    --text-jp: #C7D2DE;
+    --text-orig: #93A4B6;
+    --orig-bg: #151E2B;
+    --orig-border: #2B394A;
+    --border: #2B394A;
+    --scripture-bg: #2B2416;
+    --scripture-border: #8A6E2B;
+    --scripture-accent: #E6BD6A;
+    --primary: #182E4A;
+    --toolbar-bg: rgba(17,24,34,0.95);
+    --btn-bg: #243244;
+    --btn-text: #DCE6F2;
+    --slogan-bg: #192638;
+  }
+  html[data-size="sm"] { --fs-tw: 1.04rem; --fs-jp: 0.89rem; --fs-orig: 0.79rem; }
+  html[data-size="md"] { --fs-tw: 1.18rem; --fs-jp: 0.99rem; --fs-orig: 0.87rem; }
+  html[data-size="lg"] { --fs-tw: 1.34rem; --fs-jp: 1.12rem; --fs-orig: 0.97rem; }
+  html[data-size="xl"] { --fs-tw: 1.54rem; --fs-jp: 1.28rem; --fs-orig: 1.08rem; }
+
+  /* Language visibility modes */
+  html[data-lang="bi"] .orig { display: none; }
+  html[data-lang="tw"] .jp, html[data-lang="tw"] .orig { display: none; }
+  html[data-lang="jp"] .tw, html[data-lang="jp"] .orig { display: none; }
+  html[data-lang="orig"] .tw, html[data-lang="orig"] .jp { display: none; }
+  html[data-lang="orig"] .orig { border-top: none; margin-top: 0; padding-top: 4px; background: transparent; padding-left: 0; padding-right: 0; font-size: var(--fs-tw); color: var(--text); }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Noto Sans TC", "Noto Sans CJK TC", "Noto Sans JP", "Noto Sans CJK JP", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.62;
+    letter-spacing: 0.025em;
+    padding-bottom: 60px;
+  }
+  .progress-wrap {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    z-index: 100;
+    background: transparent;
+  }
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #A6721F;
+    transition: width 0.08s linear;
+  }
+  .hero {
+    background: var(--primary);
+    color: var(--primary-text);
+    padding: 36px 20px 28px;
+    border-top: 4px solid #C59B43;
+    border-bottom: 4px solid #2C6270;
+    text-align: center;
+  }
+  .hero-kicker {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+    margin-bottom: 10px;
+  }
+  .hero h1 {
+    font-size: 1.68rem;
+    font-weight: 700;
+    line-height: 1.32;
+    margin: 0 0 6px;
+  }
+  .hero-jp {
+    font-size: 1.05rem;
+    color: #DCE5EF;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .hero-passage {
+    display: inline-block;
+    font-size: 0.9rem;
+    color: var(--gold);
+    border-top: 1px solid rgba(235,208,138,0.45);
+    padding-top: 8px;
+  }
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    background: var(--toolbar-bg);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .tb-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .pill-group {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 26px;
+    padding: 0 8px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-decoration: none;
+    background: var(--acc);
+    color: #fff;
+  }
+  html[data-theme="dark"] .pill { background: var(--acc-d); color: #111822; }
+  .seg {
+    display: inline-flex;
+    background: var(--btn-bg);
+    border-radius: 8px;
+    padding: 2px;
+    gap: 2px;
+    flex-wrap: wrap;
+  }
+  .seg button, .icon-btn {
+    border: none;
+    background: transparent;
+    color: var(--btn-text);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .seg button.active {
+    background: var(--primary);
+    color: #fff;
+  }
+  html[data-theme="dark"] .seg button.active {
+    background: #7EA8D8;
+    color: #111822;
+  }
+  .icon-btn {
+    background: var(--btn-bg);
+    padding: 5px 9px;
+    border-radius: 8px;
+  }
+  main {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 16px 14px 28px;
+  }
+  .sec-block {
+    scroll-margin-top: 96px;
+    margin-bottom: 26px;
+  }
+  .sec-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+    border-bottom: 2.5px solid var(--acc);
+  }
+  html[data-theme="dark"] .sec-header { border-bottom-color: var(--acc-d); }
+  .sec-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--acc);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.98rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  html[data-theme="dark"] .sec-badge { background: var(--acc-d); color: #111822; }
+  .sec-header h2 {
+    margin: 0;
+    font-size: 1.2rem;
+    line-height: 1.3;
+    color: var(--acc);
+  }
+  html[data-theme="dark"] .sec-header h2 { color: var(--acc-d); }
+  .sec-jp {
+    font-size: 0.9rem;
+    color: var(--text-jp);
+    margin-top: 2px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-inline-start: 4.5px solid var(--acc);
+    border-radius: 10px;
+    padding: 13px 14px;
+    margin-bottom: 11px;
+  }
+  html[data-theme="dark"] .card { border-inline-start-color: var(--acc-d); }
+  .card.scripture {
+    background: var(--scripture-bg);
+    border-color: var(--scripture-border);
+    border-inline-start: 5px solid var(--scripture-accent);
+  }
+  .tag-scripture {
+    display: inline-block;
+    background: var(--scripture-accent);
+    color: #fff;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+  }
+  html[data-theme="dark"] .tag-scripture { color: #1A160B; }
+  .tw {
+    font-size: var(--fs-tw);
+    font-weight: 700;
+    line-height: 1.56;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .jp {
+    font-size: var(--fs-jp);
+    line-height: 1.58;
+    color: var(--text-jp);
+  }
+  .orig {
+    margin-top: 8px;
+    padding: 6px 9px;
+    background: var(--orig-bg);
+    border-radius: 6px;
+    border: 1px solid var(--orig-border);
+    font-size: var(--fs-orig);
+    line-height: 1.52;
+    color: var(--text-orig);
+  }
+  .orig-label {
+    display: inline-block;
+    font-size: 0.72em;
+    font-weight: 700;
+    padding: 1px 5px;
+    margin-right: 6px;
+    border-radius: 3px;
+    border: 1px solid var(--orig-border);
+    color: var(--text-orig);
+    vertical-align: 1px;
+  }
+  .slogan-card {
+    border: 1.5px solid var(--primary);
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--slogan-bg);
+    margin-top: 16px;
+  }
+  .slogan-head {
+    background: var(--primary);
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 7px 14px;
+  }
+  .slogan-body {
+    padding: 14px;
+  }
+  .slogan-tw {
+    font-size: var(--fs-tw);
+    font-weight: 700;
+    line-height: 1.5;
+    margin-bottom: 6px;
+  }
+  .slogan-jp {
+    font-size: var(--fs-jp);
+    color: var(--text-jp);
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+<div class="progress-wrap"><div class="progress-bar" id="prog"></div></div>
+<header class="hero">
+  <div class="hero-kicker">國語・やさしい日本語・原文</div>
+  <h1>顧念所不見的</h1>
+  <div class="hero-jp">見えないものに目を留める</div>
+  <div class="hero-passage">哥林多後書 4:14-18 ／ コリント人への手紙第二 4章14-18節</div>
+</header>
+
+<nav class="toolbar" aria-label="閱讀工具列">
+  <div class="tb-row">
+    <div class="pill-group"><a href="#sec-1" class="pill" style="--acc:#1E3A5F;--acc-d:#7EA8D8;">1</a><a href="#sec-2" class="pill" style="--acc:#2C6270;--acc-d:#76B7C7;">2</a><a href="#sec-3" class="pill" style="--acc:#A6721F;--acc-d:#E6BD6A;">3</a><a href="#sec-4" class="pill" style="--acc:#3B6B5C;--acc-d:#7FB9A6;">4</a></div>
+    <button type="button" class="icon-btn" id="themeBtn" aria-label="切換深淺模式">🌙</button>
+  </div>
+  <div class="tb-row">
+    <div class="seg" id="langSeg" role="group" aria-label="語言顯示">
+      <button type="button" data-val="all" class="active">全部</button>
+      <button type="button" data-val="bi">雙語</button>
+      <button type="button" data-val="tw">國語</button>
+      <button type="button" data-val="jp">やさ日</button>
+      <button type="button" data-val="orig">原文</button>
+    </div>
+    <div class="seg" id="sizeSeg" role="group" aria-label="文字大小">
+      <button type="button" data-val="sm">小</button>
+      <button type="button" data-val="md" class="active">中</button>
+      <button type="button" data-val="lg">大</button>
+      <button type="button" data-val="xl">特大</button>
+    </div>
+  </div>
+</nav>
+
+<main>
+  
+    <section id="sec-1" class="sec-block" style="--acc:#1E3A5F;--acc-d:#7EA8D8;">
+      <div class="sec-header">
+        <span class="sec-badge">1</span>
+        <div class="sec-titles">
+          <h2>2027年度教會經文</h2>
+          <div class="sec-jp">2027年の教会聖句</div>
+        </div>
+      </div>
+      
+        <article class="card" style="--acc:#1E3A5F;--acc-d:#7EA8D8;">
+          <div class="tw">2027年，新年快樂！</div>
+          <div class="jp">2027年、あけましておめでとうございます。</div>
+          <div class="orig"><span class="orig-label">原文</span>2027年、あけましておめでとうございます。</div>
+        </article>
+        <article class="card" style="--acc:#1E3A5F;--acc-d:#7EA8D8;">
+          <div class="tw">新的一年，讓我們繼續與耶穌、與聖經的話語同行。</div>
+          <div class="jp">今年もイエスさまと、みことばと共に歩みましょう。</div>
+          <div class="orig"><span class="orig-label">原文</span>新しい一年もイエス様とともに、みことばと共に歩んでいく一年にしましょう。</div>
+        </article>
+        <article class="card" style="--acc:#1E3A5F;--acc-d:#7EA8D8;">
+          <div class="tw">今年的教會經文，是《哥林多後書》4章18節。</div>
+          <div class="jp">今年の教会聖句は、第二コリント4章18節です。</div>
+          <div class="orig"><span class="orig-label">原文</span>今年の教会聖句は、第二コリントの4章の18節に導かれました。</div>
+        </article>
+        <article class="card" style="--acc:#1E3A5F;--acc-d:#7EA8D8;">
+          <div class="tw">去年的教會經文也是《哥林多後書》，是第2章的經文。</div>
+          <div class="jp">昨年は、第二コリント2章のみことばでした。</div>
+          <div class="orig"><span class="orig-label">原文</span>昨年も第二コリントのみことばが教会聖句でした。去年は、2章のみことばでした。</div>
+        </article>
+        <article class="card scripture">
+          <span class="tag-scripture">聖經經文 / 聖書</span>
+          <div class="tw">哥林多後書 2:15：「因為我們在神面前，無論在得救的人身上或滅亡的人身上，都有基督馨香之氣。」</div>
+          <div class="jp">Ⅱコリ2:15「私たちは、救われる人々の中でも、滅びる人々の中でも、神に献げられた芳しいキリストの香りなのです。」</div>
+          <div class="orig"><span class="orig-label">原文</span>Ⅱコリ2:15 私たちは、救われる人々の中でも、滅びる人々の中でも、神に献げられた芳しいキリストの香りなのです。</div>
+        </article>
+        <article class="card" style="--acc:#1E3A5F;--acc-d:#7EA8D8;">
+          <div class="tw">2026年雖然結束了，但每個人散發基督的香氣、作為基督徒而活，這件事沒有結束。</div>
+          <div class="jp">イエスさまの香りを放って生きることに、終わりはありません。</div>
+          <div class="orig"><span class="orig-label">原文</span>2026年は終わりましたが、ひとりひとりが、イエスさまの香りを放ちながら、クリスチャンとして、生きるという事に終わりはありません。</div>
+        </article>
+        <article class="card" style="--acc:#1E3A5F;--acc-d:#7EA8D8;">
+          <div class="tw">如果我們今年也能繼續活出這份香氣，那真是太好了。</div>
+          <div class="jp">この歩みを、今年も続けていきたいですね。</div>
+          <div class="orig"><span class="orig-label">原文</span>これはこれで、今年も継続できるならば幸いですね。</div>
+        </article>
+        <article class="card" style="--acc:#1E3A5F;--acc-d:#7EA8D8;">
+          <div class="tw">今年，讓我們領受第4章的這節經文作為教會的年度經文。</div>
+          <div class="jp">今年は4章のみことばを、教会聖句として受け取ります。</div>
+          <div class="orig"><span class="orig-label">原文</span>今年は、4章のみことばを教会聖句として受け取りましょう。</div>
+        </article>
+        <article class="card scripture">
+          <span class="tag-scripture">聖經經文 / 聖書</span>
+          <div class="tw">哥林多後書 4:18：「原來我們不是顧念所見的，乃是顧念所不見的；因為所見的是暫時的，所不見的是永遠的。」</div>
+          <div class="jp">Ⅱコリ4:18「私たちは見えるものにではなく、見えないものに目を留めます。見えるものは一時的であり、見えないものは永遠に続くからです。」</div>
+          <div class="orig"><span class="orig-label">原文</span>Ⅱコリ4:18 私たちは見えるものにではなく、見えないものに目を留めます。見えるものは一時的であり、見えないものは永遠に続くからです。</div>
+        </article>
+    </section>
+    <section id="sec-2" class="sec-block" style="--acc:#2C6270;--acc-d:#76B7C7;">
+      <div class="sec-header">
+        <span class="sec-badge">2</span>
+        <div class="sec-titles">
+          <h2>哥林多城與書信的背景</h2>
+          <div class="sec-jp">コリントの町と手紙の背景</div>
+        </div>
+      </div>
+      
+        <article class="card" style="--acc:#2C6270;--acc-d:#76B7C7;">
+          <div class="tw">哥林多城以前是一座靠海上運輸而繁榮的城市。</div>
+          <div class="jp">コリントは、海の交通で栄えた町でした。</div>
+          <div class="orig"><span class="orig-label">原文</span>コリントの町は、海上輸送の要として栄えた町だったようです。</div>
+        </article>
+        <article class="card" style="--acc:#2C6270;--acc-d:#76B7C7;">
+          <div class="tw">兩個海灣之間現在有運河，但當時有一條叫「迪奧爾科斯」的鋪面道路。</div>
+          <div class="jp">当時は二つの湾の間に「ディオルコス」という舗装された道がありました。</div>
+          <div class="orig"><span class="orig-label">原文</span>サロニコス湾と、コリント湾の間は、今は運河が通っているそうですが、当時は「ディオルコス」と言われる道がありました。このように、舗装されている道です。</div>
+        </article>
+        <article class="card" style="--acc:#2C6270;--acc-d:#76B7C7;">
+          <div class="tw">有了這條路，比繞南方海路方便多了，所以很多商旅和貨物都會經過這裡。</div>
+          <div class="jp">おかげで南を回るより楽になり、多くの人や物が通りました。</div>
+          <div class="orig"><span class="orig-label">原文</span>ディオルコスがあることで、南側の海路を通るよりもはるかに楽なルートを提供することになったようです。ですので、たくさんの人、モノが、コリントを通ります。</div>
+        </article>
+        <article class="card" style="--acc:#2C6270;--acc-d:#76B7C7;">
+          <div class="tw">各國的人來到這裡，文化也非常繁榮。</div>
+          <div class="jp">いろいろな国の人が来て、文化的にも栄えました。</div>
+          <div class="orig"><span class="orig-label">原文</span>いろいろな国の人が訪れ、文化的にも栄えます。</div>
+        </article>
+        <article class="card" style="--acc:#2C6270;--acc-d:#76B7C7;">
+          <div class="tw">城裡有一座祭拜美神阿芙蘿黛蒂（維納斯）的神殿。</div>
+          <div class="jp">町には美の女神アフロディーテ（ビーナス）の神殿がありました。</div>
+          <div class="orig"><span class="orig-label">原文</span>アフロディーテ（ビーナス）という美の女神を祭る神殿が町にはありました。</div>
+        </article>
+        <article class="card" style="--acc:#2C6270;--acc-d:#76B7C7;">
+          <div class="tw">因為她同時也是掌管情慾的女神，所以這裡的道德風氣非常鬆散。</div>
+          <div class="jp">性の女神でもあったため、道徳面はとてもゆるかったようです。</div>
+          <div class="orig"><span class="orig-label">原文</span>アフロディーテは美をつかさどるほかに、性を司る女神でもあったので、道徳的な面では、非常にゆるかったという事が言えるでしょう。</div>
+        </article>
+        <article class="card" style="--acc:#2C6270;--acc-d:#76B7C7;">
+          <div class="tw">哥林多人就以不太好的那種「自由」生活方式而聞名。</div>
+          <div class="jp">コリントの人は、良くない意味での「自由」さで知られていました。</div>
+          <div class="orig"><span class="orig-label">原文</span>コリント人は、良い意味ではない「自由」な生き方で知られていたようです。</div>
+        </article>
+        <article class="card" style="--acc:#2C6270;--acc-d:#76B7C7;">
+          <div class="tw">教會在這樣的城市建立起來，外在的挑戰一定沒有停過。</div>
+          <div class="jp">そんな町にできた教会には、外からの困難が絶えませんでした。</div>
+          <div class="orig"><span class="orig-label">原文</span>そんな街で教会が始まったわけですから、外からのチャレンジは途切れることがなかったでしょう。</div>
+        </article>
+        <article class="card" style="--acc:#2C6270;--acc-d:#76B7C7;">
+          <div class="tw">不過寫《哥林多後書》時，保羅似乎還捲入了教會內部的紛爭。</div>
+          <div class="jp">でもこの手紙の時、パウロは教会内のもめごとに直面していました。</div>
+          <div class="orig"><span class="orig-label">原文</span>けれども、特にこの第二コリントの手紙が書かれたとき、パウロはどうやら内側の問題、コリント教会とのもめごとに巻き込まれていたようです。</div>
+        </article>
+        <article class="card" style="--acc:#2C6270;--acc-d:#76B7C7;">
+          <div class="tw">內容大概記在10到13章，但只看書信其實不太容易確定確切原因。</div>
+          <div class="jp">10-13章にその話がありますが、正確な原因までは分かりにくいです。</div>
+          <div class="orig"><span class="orig-label">原文</span>どんなもめごとだったのでしょうか？もめている内容は10-13章で記されているようです。問題があったことははっきりわかりますが、はっきりとこれが原因だったということは手紙だけではわかりにくいようです。</div>
+        </article>
+        <article class="card" style="--acc:#2C6270;--acc-d:#76B7C7;">
+          <div class="tw">跟保羅起爭執的，可能是其他也想在這裡服事、對他有敵意的猶太宣教士。</div>
+          <div class="jp">おそらく、パウロに対抗心を持つユダヤ人の宣教師たちがいました。</div>
+          <div class="orig"><span class="orig-label">原文</span>パウロともめていたのは、コリント教会で奉仕をしようとする他のユダヤ人たちだったようです。おそらくユダヤ人の宣教師で、パウロに対して対抗意識を持っていた人たちがいたのかもしれません。</div>
+        </article>
+        <article class="card" style="--acc:#2C6270;--acc-d:#76B7C7;">
+          <div class="tw">他們覺得自己比保羅更適合服事，所以保羅不得不寫信為自己辯護、確立立場。</div>
+          <div class="jp">自分たちのほうがふさわしいと考える人たちに、パウロは弁明を書きました。</div>
+          <div class="orig"><span class="orig-label">原文</span>パウロよりも、自分たちのほうがこの教会で奉仕するのにふさわしい。そういう考えの人たちがいたようです。おかけでパウロは弁明書のようなものを描き、コリント教会での自分の奉仕の立場を確立する必要があったようです。</div>
+        </article>
+        <article class="card" style="--acc:#2C6270;--acc-d:#76B7C7;">
+          <div class="tw">了解這些背景之後，我們就不多談細節，把焦點放在今年的經文上。</div>
+          <div class="jp">その背景を踏まえつつ、今日は今年のみことばに注目します。</div>
+          <div class="orig"><span class="orig-label">原文</span>そういった背景があることを踏まえつつ、そこにはあまり立ち入らず、今日は今年のみことばに注目したいと思います。</div>
+        </article>
+    </section>
+    <section id="sec-3" class="sec-block" style="--acc:#A6721F;--acc-d:#E6BD6A;">
+      <div class="sec-header">
+        <span class="sec-badge">3</span>
+        <div class="sec-titles">
+          <h2>外體雖毀壞，內心卻日日更新</h2>
+          <div class="sec-jp">外なる人は衰えても、内なる人は新たに</div>
+        </div>
+      </div>
+      
+        <article class="card" style="--acc:#A6721F;--acc-d:#E6BD6A;">
+          <div class="tw">今天我們從16節讀起。它開頭的「所以」，應該是接著前面的14節。</div>
+          <div class="jp">16節の「ですから」は、直前の14節を受けていると考えられます。</div>
+          <div class="orig"><span class="orig-label">原文</span>今朝は、16節から読みました。16節は「ですから」ということばから始まっています。これはおそらく直前の14節のみことばを受けていると考えることが出来ます。</div>
+        </article>
+        <article class="card scripture">
+          <span class="tag-scripture">聖經經文 / 聖書</span>
+          <div class="tw">哥林多後書 4:14：「自己知道那叫主耶穌復活的，也必叫我們與耶穌一同復活，並且叫我們與你們一同站在他面前。」</div>
+          <div class="jp">Ⅱコリ4:14「主イエスをよみがえらせた方が、私たちをもイエスとともによみがえらせ、あなたがたと一緒に御前に立たせてくださることを知っているからです。」</div>
+          <div class="orig"><span class="orig-label">原文</span>Ⅱコリ4:14 主イエスをよみがえらせた方が、私たちをもイエスとともによみがえらせ、あなたがたと一緒に御前に立たせてくださることを知っているからです。</div>
+        </article>
+        <article class="card" style="--acc:#A6721F;--acc-d:#E6BD6A;">
+          <div class="tw">保羅在這裡談的是，透過耶穌而來的復活盼望。</div>
+          <div class="jp">パウロはここで、復活の希望について語っています。</div>
+          <div class="orig"><span class="orig-label">原文</span>パウロはここで、イエスさまを通して与えられる復活の希望について語っています。</div>
+        </article>
+        <article class="card" style="--acc:#A6721F;--acc-d:#E6BD6A;">
+          <div class="tw">不用說，死人復活是基督教信仰最核心的教義之一。</div>
+          <div class="jp">死者の復活は、キリスト教信仰の中心にある大切な教えです。</div>
+          <div class="orig"><span class="orig-label">原文</span>いうまでもなく、死者の復活は、キリスト教信仰の中核をなすとても大切な教理です。</div>
+        </article>
+        <article class="card" style="--acc:#A6721F;--acc-d:#E6BD6A;">
+          <div class="tw">耶穌受死又復活，正是為了讓我們也能與祂一同承受永恆的生命。</div>
+          <div class="jp">それは、私たちが復活のイエスさまと共に永遠のいのちを得るためです。</div>
+          <div class="orig"><span class="orig-label">原文</span>イエス様が十字架で死なれ、よみがえられたのは、私たちもイエス様に在って罪に死に、復活のイエス様と共に永遠のいのちを受け継ぐためでした。</div>
+        </article>
+        <article class="card" style="--acc:#A6721F;--acc-d:#E6BD6A;">
+          <div class="tw">擁有這份盼望，正是基督徒最大的祝福。</div>
+          <div class="jp">この希望が与えられていることが、クリスチャンの祝福です。</div>
+          <div class="orig"><span class="orig-label">原文</span>その希望が与えられることが、クリスチャンの祝福です。</div>
+        </article>
+        <article class="card" style="--acc:#A6721F;--acc-d:#E6BD6A;">
+          <div class="tw">說完這份盼望後，保羅接著寫下第16節。我們再看一次：</div>
+          <div class="jp">この希望を語ったあとで、パウロは16節を書きました。</div>
+          <div class="orig"><span class="orig-label">原文</span>パウロはこの希望について述べた後で、16節のみことばを書いています。もう一度16節を見ましょう。</div>
+        </article>
+        <article class="card scripture">
+          <span class="tag-scripture">聖經經文 / 聖書</span>
+          <div class="tw">哥林多後書 4:16：「所以我們不喪膽。外體雖然毀壞，內心卻一天新似一天。」</div>
+          <div class="jp">Ⅱコリ4:16「ですから、私たちは落胆しません。たとえ私たちの外なる人は衰えても、内なる人は日々新たにされています。」</div>
+          <div class="orig"><span class="orig-label">原文</span>Ⅱコリ4:16 ですから、私たちは落胆しません。たとえ私たちの外なる人は衰えても、内なる人は日々新たにされています。</div>
+        </article>
+        <article class="card" style="--acc:#A6721F;--acc-d:#E6BD6A;">
+          <div class="tw">保羅當時不只面對教會的問題，外面也有很多逼迫。</div>
+          <div class="jp">パウロは教会内の問題だけでなく、外からの迫害にも直面していました。</div>
+          <div class="orig"><span class="orig-label">原文</span>パウロは、この時コリント教会での問題に直面していました。それ以外にも、外側からの迫害も多くあったと想像できます。</div>
+        </article>
+        <article class="card" style="--acc:#A6721F;--acc-d:#E6BD6A;">
+          <div class="tw">而且他還在信裡提過，自己是帶著身體的軟弱在服事。</div>
+          <div class="jp">また、健康の弱さも抱えながら奉仕していました。</div>
+          <div class="orig"><span class="orig-label">原文</span>また、手紙の中で彼が記していることですが、健康的な弱さも抱えての奉仕でした。</div>
+        </article>
+        <article class="card" style="--acc:#A6721F;--acc-d:#E6BD6A;">
+          <div class="tw">但即使如此，保羅卻「不喪膽」，因為他心裡充滿了復活的盼望。</div>
+          <div class="jp">それでも落胆しませんでした。復活の希望があったからです。</div>
+          <div class="orig"><span class="orig-label">原文</span>でも、そんな中にあっても、パウロは「落胆しません」でした。それは、イエスさまによる復活の希望にあふれていたからです。</div>
+        </article>
+        <article class="card" style="--acc:#A6721F;--acc-d:#E6BD6A;">
+          <div class="tw">這裡說的「外體」，首先應該是指身體的健康和體力。</div>
+          <div class="jp">「外なる人」は主に、健康や体力を指すでしょう。</div>
+          <div class="orig"><span class="orig-label">原文</span>「外なる人」は、健康や体力のことを一義的には指すでしょう。</div>
+        </article>
+        <article class="card" style="--acc:#A6721F;--acc-d:#E6BD6A;">
+          <div class="tw">就算是基督徒，也無法避免身體慢慢老化；連保羅也不例外。</div>
+          <div class="jp">パウロでさえ、体の衰えとは無縁ではありませんでした。</div>
+          <div class="orig"><span class="orig-label">原文</span>クリスチャンであっても、「外なる人」の衰えから、無縁でいることはできないでしょう。パウロですらそうだったのですから。</div>
+        </article>
+        <article class="card" style="--acc:#A6721F;--acc-d:#E6BD6A;">
+          <div class="tw">主日的靈修分享裡，也有很多人說今年想好好減肥、照顧身體呢。</div>
+          <div class="jp">今年の目標に、ダイエットや健康管理を挙げた人が多かったですね。</div>
+          <div class="orig"><span class="orig-label">原文</span>日曜日のデヴォーションでも、今年頑張りたいこととして、ダイエット・健康管理を挙げる人が多かったですね。</div>
+        </article>
+        <article class="card" style="--acc:#A6721F;--acc-d:#E6BD6A;">
+          <div class="tw">我今年剛好48歲，本命年了，還是得注意飲食和運動才行。</div>
+          <div class="jp">私も今年48歳になります。食事や運動に気をつけないといけません。</div>
+          <div class="orig"><span class="orig-label">原文</span>わたしも今年は年男で48になりますので、まだまだ若いと言われますけれども、「外なる人」の衰えから無縁ではいられない。食べるものや、運動することを気を付けないといけないです。</div>
+        </article>
+        <article class="card" style="--acc:#A6721F;--acc-d:#E6BD6A;">
+          <div class="tw">從信裡的線索看來，保羅可能有慢性疾病，加上還有很多壓力。</div>
+          <div class="jp">パウロは慢性的な病や、さまざまなストレスを抱えていました。</div>
+          <div class="orig"><span class="orig-label">原文</span>パウロは、第二コリントでもヒントのようなものがありますが、おそらく慢性的な病を持っていました。おまけに様々なストレスを抱えていた。</div>
+        </article>
+        <article class="card" style="--acc:#A6721F;--acc-d:#E6BD6A;">
+          <div class="tw">所以他一定很能體會身體越來越吃力的感覺。</div>
+          <div class="jp">ですから、体の衰えを感じざるを得なかったでしょう。</div>
+          <div class="orig"><span class="orig-label">原文</span>ですから、外側の人の衰えは、感じざるを得なかったのでしょう。</div>
+        </article>
+        <article class="card" style="--acc:#A6721F;--acc-d:#E6BD6A;">
+          <div class="tw">但是保羅說，他的「內心」，也就是屬靈的生命，卻是一天比一天更新。</div>
+          <div class="jp">けれども「内なる人」（霊的な部分）は日々新しくされています。</div>
+          <div class="orig"><span class="orig-label">原文</span>けれども、パウロは、そんな中にあっても、「内なる人」は日々新たにされていると書いています。</div>
+        </article>
+        <article class="card" style="--acc:#A6721F;--acc-d:#E6BD6A;">
+          <div class="tw">剛好跟身體相反，因為他有從耶穌而來的復活盼望。</div>
+          <div class="jp">それは、イエスさまの復活の希望を持っているからです。</div>
+          <div class="orig"><span class="orig-label">原文</span>霊的な部分は、外なる人とは、正反対に、日々新しくされている。それはイエスさまの復活の希望を持っているからです。</div>
+        </article>
+        <article class="card" style="--acc:#A6721F;--acc-d:#E6BD6A;">
+          <div class="tw">接著，保羅把我們現在所處的時代，和永恆做了比較。</div>
+          <div class="jp">さらにパウロは、今の時代と永遠を比べます。</div>
+          <div class="orig"><span class="orig-label">原文</span>パウロはまた、いま私たちが生きている時代と、永遠を比較します。</div>
+        </article>
+        <article class="card scripture">
+          <span class="tag-scripture">聖經經文 / 聖書</span>
+          <div class="tw">哥林多後書 4:17：「我們這至暫至輕的苦楚，要為我們成就極重無比永遠的榮耀。」</div>
+          <div class="jp">Ⅱコリ4:17「私たちの一時の軽い苦難は、それとは比べものにならないほど重い永遠の栄光を、私たちにもたらすのです。」</div>
+          <div class="orig"><span class="orig-label">原文</span>Ⅱコリ4:17 私たちの一時の軽い苦難は、それとは比べものにならないほど重い永遠の栄光を、私たちにもたらすのです。</div>
+        </article>
+        <article class="card" style="--acc:#A6721F;--acc-d:#E6BD6A;">
+          <div class="tw">保羅說，就算現在經歷各種苦楚，也只是暫時的，將來會有無可比擬的榮耀。</div>
+          <div class="jp">今の苦難は一時的です。やがて大きな栄光に満たされます。</div>
+          <div class="orig"><span class="orig-label">原文</span>今さまざまな苦難を通っていても、それは一時的なものである。やがて、比べ物にならないほどの栄光に満たされるのです。パウロはそう書いています。</div>
+        </article>
+    </section>
+    <section id="sec-4" class="sec-block" style="--acc:#3B6B5C;--acc-d:#7FB9A6;">
+      <div class="sec-header">
+        <span class="sec-badge">4</span>
+        <div class="sec-titles">
+          <h2>真正重要的事，眼睛看不見</h2>
+          <div class="sec-jp">肝心なことは目に見えない</div>
+        </div>
+      </div>
+      
+        <article class="card" style="--acc:#3B6B5C;--acc-d:#7FB9A6;">
+          <div class="tw">我們要再次確認：對基督徒來說，眼前這個看得見的世界不是全部。</div>
+          <div class="jp">私たちにとって、見えているこの世界がすべてではありません。</div>
+          <div class="orig"><span class="orig-label">原文</span>ここでもう一度確認しておきたいことは、クリスチャンにとっては、今生きているこの世界、見えているものがすべてではないという事です。</div>
+        </article>
+        <article class="card" style="--acc:#3B6B5C;--acc-d:#7FB9A6;">
+          <div class="tw">有一天這個世界會結束，耶穌親自掌權的永恆國度就會完成。</div>
+          <div class="jp">今の世界は終わり、イエスさまが治める永遠の御国が完成します。</div>
+          <div class="orig"><span class="orig-label">原文</span>やがて、今見えている世界は終わり、イエス様がその真ん中で治められる御国が完成する。それはいつまでも続く永遠の世界です。</div>
+        </article>
+        <article class="card" style="--acc:#3B6B5C;--acc-d:#7FB9A6;">
+          <div class="tw">現在連結於耶穌的人，都會被迎接到那裡，永遠享受與神同在。</div>
+          <div class="jp">イエスさまにつながる人は、そこに招かれ、神さまと永遠に過ごします。</div>
+          <div class="orig"><span class="orig-label">原文</span>そして、今この世界で、イエスさまにつながるものとなった人は、そこに招き入れられ、神様との永遠のつながりをいつまでも楽しむものとされる。</div>
+        </article>
+        <article class="card" style="--acc:#3B6B5C;--acc-d:#7FB9A6;">
+          <div class="tw">基督徒，就是一群懷著永恆盼望而活的人。</div>
+          <div class="jp">クリスチャンは、永遠を待ち望んで生きています。</div>
+          <div class="orig"><span class="orig-label">原文</span>クリスチャンは、永遠を待ち望みながら生きる者たちです。</div>
+        </article>
+        <article class="card" style="--acc:#3B6B5C;--acc-d:#7FB9A6;">
+          <div class="tw">帶著這個認識，我們再看一次第18節：</div>
+          <div class="jp">そのうえで、18節をもう一度見ましょう。</div>
+          <div class="orig"><span class="orig-label">原文</span>そのことを踏まえて18節をもう一度見ましょう。</div>
+        </article>
+        <article class="card scripture">
+          <span class="tag-scripture">聖經經文 / 聖書</span>
+          <div class="tw">哥林多後書 4:18：「原來我們不是顧念所見的，乃是顧念所不見的；因為所見的是暫時的，所不見的是永遠的。」</div>
+          <div class="jp">Ⅱコリ4:18「私たちは見えるものにではなく、見えないものに目を留めます。見えるものは一時的であり、見えないものは永遠に続くからです。」</div>
+          <div class="orig"><span class="orig-label">原文</span>Ⅱコリ4:18 私たちは見えるものにではなく、見えないものに目を留めます。見えるものは一時的であり、見えないものは永遠に続くからです。</div>
+        </article>
+        <article class="card" style="--acc:#3B6B5C;--acc-d:#7FB9A6;">
+          <div class="tw">在今年剛開始的時候，讓我們再一次牢記：我們要把心放在看不見的事上。</div>
+          <div class="jp">今年、私たちは見えるものではなく、見えないものに心を向けます。</div>
+          <div class="orig"><span class="orig-label">原文</span>今年一年の歩みを始めるにあたり、このみことばをもう一度見たいと思います。私たちは、見えるものではなく、見えないものに、心を向ける者たちです。</div>
+        </article>
+        <article class="card" style="--acc:#3B6B5C;--acc-d:#7FB9A6;">
+          <div class="tw">換句話說，眼睛看得到的不是全部，因為我們已經領受了耶穌給我們的永恆應許。</div>
+          <div class="jp">目に見えるものがすべてではありません。永遠の約束があるからです。</div>
+          <div class="orig"><span class="orig-label">原文</span>言い換えれば、私たちにとって、目に見えるものはすべてではない。イエスさまによって与えられた永遠の約束を私たちは受けているからです。</div>
+        </article>
+        <article class="card" style="--acc:#3B6B5C;--acc-d:#7FB9A6;">
+          <div class="tw">今年不管做什麼，都不要只看著眼前，要記得我們是仰望永恆的人。</div>
+          <div class="jp">今年も、永遠を見つめて歩むことを忘れないでいましょう。</div>
+          <div class="orig"><span class="orig-label">原文</span>今年一年、何をするにしても、目に見えているものがすべてのように生きるのではなく、永遠を見つめながら生きる者であることを忘れないで歩みたいと思います。</div>
+        </article>
+        <article class="card" style="--acc:#3B6B5C;--acc-d:#7FB9A6;">
+          <div class="tw">法國有本小說叫《小王子》，裡面有一句話：「真正重要的事，眼睛看不見。」</div>
+          <div class="jp">フランスの小説『星の王子さま』に、「肝心なことは目に見えない」というセリフがあります。</div>
+          <div class="orig"><span class="orig-label">原文</span>『星の王子さま』というフランスの小説があります。その中のセリフで、「肝心なことは目に見えない」というものがあります。</div>
+        </article>
+        <article class="card" style="--acc:#3B6B5C;--acc-d:#7FB9A6;">
+          <div class="tw">狐狸說：「再見了。那我告訴你秘密吧，其實很簡單——東西要用心去看，真正重要的事，用眼睛是看不見的。」</div>
+          <div class="jp">「さようなら」とキツネは言った。「じゃ秘密を言うよ。簡単なことなんだーーものは心で見る。肝心なことは目では見えない」</div>
+          <div class="orig"><span class="orig-label">原文</span>「さようなら」とキツネは言った。「じゃ秘密を言うよ。簡単なことなんだーーものは心で見る。肝心なことは目では見えない」</div>
+        </article>
+        <article class="card" style="--acc:#3B6B5C;--acc-d:#7FB9A6;">
+          <div class="tw">「真正重要的事，用眼睛是看不見的。」小王子為了記住這句話，又重複說了一遍。</div>
+          <div class="jp">「肝心なことは目では見えない」と王子さまは忘れないために繰り返した。</div>
+          <div class="orig"><span class="orig-label">原文</span>「肝心なことは目では見えない」と王子さまは忘れないために繰り返した。</div>
+        </article>
+        <article class="card" style="--acc:#3B6B5C;--acc-d:#7FB9A6;">
+          <div class="tw">「你為玫瑰花花費了多少時間，玫瑰花對你來說就有多重要。」</div>
+          <div class="jp">「きみがバラのために費やした時間の分だけ、バラはきみにとって大事なんだ」</div>
+          <div class="orig"><span class="orig-label">原文</span>「きみがバラのために費やした時間の分だけ、バラはきみにとって大事なんだ」</div>
+        </article>
+        <article class="card" style="--acc:#3B6B5C;--acc-d:#7FB9A6;">
+          <div class="tw">「我為玫瑰花花費了多少時間，玫瑰花就⋯⋯」小王子為了記住這句話，又重複說了一遍。</div>
+          <div class="jp">「ぼくがバラのために費やした時間の分だけ、バラは・・・」と王子さまは忘れないために繰り返した。</div>
+          <div class="orig"><span class="orig-label">原文</span>「ぼくがバラのために費やした時間の分だけ、バラは・・・」と王子さまは忘れないために繰り返した。</div>
+        </article>
+        <article class="card" style="--acc:#3B6B5C;--acc-d:#7FB9A6;">
+          <div class="tw">你花在照顧玫瑰花上的時間雖然看不見，但正是那些時間最珍貴。</div>
+          <div class="jp">バラにかけた時間は目に見えません。でも、その時間こそ大切です。</div>
+          <div class="orig"><span class="orig-label">原文</span>バラを育てるために、費やした時間は目に見えません。でも、その時間こそが大切です。</div>
+        </article>
+        <article class="card" style="--acc:#3B6B5C;--acc-d:#7FB9A6;">
+          <div class="tw">永恆看不見，耶穌也看不見；但我們還是選擇仰望永恆而活。</div>
+          <div class="jp">永遠も、イエスさまも目に見えません。でも私たちは永遠を見つめます。</div>
+          <div class="orig"><span class="orig-label">原文</span>永遠も目に見えません。イエスさまも目に見えません。けれども、私たちは、永遠を見つめるものとして生きます。</div>
+        </article>
+        <article class="card" style="--acc:#3B6B5C;--acc-d:#7FB9A6;">
+          <div class="tw">不要把心思和時間都花在眼前看得見的事上，要多重視與耶穌的關係。</div>
+          <div class="jp">見えない永遠に心を向け、イエスさまとの交わりを大切にしましょう。</div>
+          <div class="orig"><span class="orig-label">原文</span>目に見えるものだけに心を注ぎ、時間を費やすのではなく、目に見えないもの、永遠に心を向け、イエスさまとの交わりを大切にする歩みをしましょう。</div>
+        </article>
+        <article class="card" style="--acc:#3B6B5C;--acc-d:#7FB9A6;">
+          <div class="tw">我們每天花多少時間讀經、禱告，很多時候是外人看不見的。</div>
+          <div class="jp">みことばや祈りにかけた時間は、目に見えにくいものです。</div>
+          <div class="orig"><span class="orig-label">原文</span>日々、みことばに、お祈りに、どれほど時間を費やしたか、それは可視化できない部分も大きくあります。</div>
+        </article>
+        <article class="card" style="--acc:#3B6B5C;--acc-d:#7FB9A6;">
+          <div class="tw">但是對仰望永恆的我們來說，這不正是真正重要的事嗎？</div>
+          <div class="jp">でも、永遠を仰いで歩む私たちにとって、それが肝心なことです。</div>
+          <div class="orig"><span class="orig-label">原文</span>しかし、永遠を仰ぎ見ながら歩む者にとって、それは肝心なことなのではないでしょうか。</div>
+        </article>
+        <article class="card" style="--acc:#3B6B5C;--acc-d:#7FB9A6;">
+          <div class="tw">今年，讓我們不要忘記這些真正重要的事，繼續往前走吧！</div>
+          <div class="jp">肝心なことを忘れずに、今年も歩んでいきましょう。</div>
+          <div class="orig"><span class="orig-label">原文</span>肝心なことを忘れないで、今年も歩んでいきましょう。</div>
+        </article>
+    </section>
+  <section class="slogan-card">
+    <div class="slogan-head">核心信息 / コアメッセージ</div>
+    <div class="slogan-body">
+      <div class="slogan-tw">我們不是顧念所見的，乃是顧念所不見的。今年也讓我們不忘記最重要的事，繼續前行。</div>
+      <div class="slogan-jp">私たちは見えるものではなく、見えないものに目を留めます。今年も肝心なことを忘れずに歩んでいきましょう。</div>
+    </div>
+  </section>
+</main>
+
+<script>
+  const root = document.documentElement;
+  function bindSeg(id, attr) {
+    const el = document.getElementById(id);
+    el.addEventListener('click', (e) => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      root.setAttribute(attr, btn.dataset.val);
+      el.querySelectorAll('button').forEach(b => b.classList.toggle('active', b === btn));
+    });
+  }
+  bindSeg('langSeg', 'data-lang');
+  bindSeg('sizeSeg', 'data-size');
+  const themeBtn = document.getElementById('themeBtn');
+  themeBtn.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    themeBtn.textContent = next === 'dark' ? '☀' : '🌙';
+  });
+  const prog = document.getElementById('prog');
+  window.addEventListener('scroll', () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    prog.style.width = max > 0 ? Math.min(100, (window.scrollY / max) * 100) + '%' : '0%';
+  }, { passive: true });
+</script>
+</body>
+</html>
